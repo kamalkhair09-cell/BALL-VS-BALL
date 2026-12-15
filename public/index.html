@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />"google-site-verification" content="eUz6AwABT4Ahbwi4YTWXooeHynvUXGGj-EkoIT6_hw4"
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bola vs Bola — 1v1 y 2v2 Online</title>
   <style>
@@ -14,28 +14,35 @@
 
     body {
       min-height: 100vh;
-      background: #0f172a;
+      background: #090d16;
       color: #f8fafc;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
       padding: 16px;
     }
 
-    .top-bar {
+    .hud-top {
       width: 100%;
-      max-width: 800px;
+      max-width: 860px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: #1e293b;
+      background: #111827;
       padding: 12px 16px;
       border-radius: 12px;
-      border: 1px solid #334155;
+      border: 1px solid #1f2937;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #f8fafc;
     }
 
     .mode-group {
@@ -44,12 +51,12 @@
     }
 
     .mode-btn {
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
+      border: 1px solid #374151;
+      background: #090d16;
       color: #cbd5e1;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -60,46 +67,48 @@
       color: #ffffff;
     }
 
-    .action-group {
+    .online-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    #btn-buscar-online {
-      padding: 9px 16px;
+    #status-label {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    #btn-play-online {
+      padding: 9px 18px;
       border-radius: 8px;
       border: none;
       background: #16a34a;
       color: #ffffff;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       transition: background 0.15s ease;
     }
 
-    #btn-buscar-online:hover:not(:disabled) {
+    #btn-play-online:hover:not(:disabled) {
       background: #15803d;
     }
 
-    #btn-buscar-online:disabled {
+    #btn-play-online:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
 
-    #estado-sala {
-      font-size: 0.9rem;
-      color: #94a3b8;
-    }
-
-    .arena-wrapper {
+    .arena-box {
       position: relative;
       width: 100%;
-      max-width: 800px;
+      max-width: 860px;
       aspect-ratio: 16 / 9;
       border-radius: 14px;
       overflow: hidden;
-      border: 2px solid #334155;
-      background: #020617;
+      border: 2px solid #1f2937;
+      background: #050811;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
     canvas {
@@ -108,185 +117,337 @@
       display: block;
     }
 
-    /* Overlay de cuenta regresiva: 3, 2, 1, ¡EMPEZAR! */
     #countdown-overlay {
       position: absolute;
       inset: 0;
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(2, 6, 23, 0.65);
+      background: rgba(5, 8, 17, 0.65);
       backdrop-filter: blur(3px);
-      z-index: 10;
+      z-index: 20;
       pointer-events: none;
     }
 
-    #countdown-overlay.visible {
+    #countdown-overlay.active {
       display: flex;
     }
 
-    #countdown-text {
+    #countdown-banner {
       font-size: clamp(3.5rem, 10vw, 7rem);
-      font-weight: 900;
+      font-weight: 950;
       letter-spacing: 2px;
       color: #facc15;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
-      transform: scale(0.8);
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.85);
+      transform: scale(0.75);
       opacity: 0;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
-    #countdown-text.pop {
+    #countdown-banner.show {
       transform: scale(1.08);
       opacity: 1;
     }
 
-    #countdown-text.start-banner {
+    #countdown-banner.go {
       color: #4ade80;
       font-size: clamp(2.5rem, 7vw, 5rem);
+    }
+
+    .controls-hint {
+      font-size: 0.85rem;
+      color: #6b7280;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <header class="top-bar">
-    <div class="mode-group" role="group" aria-label="Seleccionar modo de juego">
+  <header class="hud-top">
+    <div class="brand-title">BOLA VS BOLA</div>
+
+    <div class="mode-group" role="group" aria-label="Modos de juego">
       <button type="button" class="mode-btn active" data-mode="1v1">1v1</button>
       <button type="button" class="mode-btn" data-mode="2v2">2v2</button>
     </div>
 
-    <div class="action-group">
-      <span id="estado-sala">Modo: 1v1 · Listo</span>
-      <button type="button" id="btn-buscar-online">Buscar partida online</button>
+    <div class="online-controls">
+      <span id="status-label">Modo 1v1 · Listo</span>
+      <button type="button" id="btn-play-online">Buscar partida online</button>
     </div>
   </header>
 
-  <main class="arena-wrapper">
-    <canvas id="game-canvas" width="800" height="450"></canvas>
+  <main class="arena-box">
+    <canvas id="arena" width="860" height="484"></canvas>
 
     <div id="countdown-overlay" aria-live="assertive">
-      <div id="countdown-text">3</div>
+      <div id="countdown-banner">3</div>
     </div>
   </main>
 
+  <p class="controls-hint">
+    Controles: <strong>WASD</strong> o <strong>Flechas</strong> para mover tu bola · Durante la cuenta regresiva los controles quedan bloqueados hasta <strong>¡EMPEZAR!</strong>
+  </p>
+
   <script>
-    const state = {
-      modo: '1v1', // '1v1' | '2v2'
-      buscando: false,
-      partidaActiva: false,
-      controlesBloqueados: false
-    };
+    const canvas = document.getElementById('arena');
+    const ctx = canvas.getContext('2d');
 
     const modeButtons = document.querySelectorAll('.mode-btn');
-    const btnBuscarOnline = document.getElementById('btn-buscar-online');
-    const estadoSala = document.getElementById('estado-sala');
-    const overlay = document.getElementById('countdown-overlay');
-    const countdownText = document.getElementById('countdown-text');
+    const btnPlayOnline = document.getElementById('btn-play-online');
+    const statusLabel = document.getElementById('status-label');
+    const countdownOverlay = document.getElementById('countdown-overlay');
+    const countdownBanner = document.getElementById('countdown-banner');
 
-    function actualizarTextoEstado(mensajeExtra = '') {
-      const base = `Modo: ${state.modo}`;
-      estadoSala.textContent = mensajeExtra ? `${base} · ${mensajeExtra}` : base;
+    const gameState = {
+      mode: '1v1', // '1v1' | '2v2'
+      searching: false,
+      countdownRunning: false,
+      controlsLocked: true,
+      matchActive: false,
+      balls: []
+    };
+
+    const keysPressed = new Set();
+
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+        e.preventDefault();
+      }
+      keysPressed.add(e.code);
+    });
+
+    window.addEventListener('keyup', (e) => {
+      keysPressed.delete(e.code);
+    });
+
+    function setStatus(text) {
+      statusLabel.textContent = `Modo ${gameState.mode} · ${text}`;
     }
+
+    function createBallsForMode(mode) {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      if (mode === '2v2') {
+        return [
+          { id: 'p1', label: 'Tú (A1)', team: 'A', isLocal: true, x: w * 0.24, y: h * 0.35, vx: 0, vy: 0, r: 22, color: '#3b82f6' },
+          { id: 'a2', label: 'Compañero', team: 'A', isLocal: false, x: w * 0.24, y: h * 0.65, vx: 0, vy: 0, r: 22, color: '#60a5fa' },
+          { id: 'b1', label: 'Rival 1', team: 'B', isLocal: false, x: w * 0.76, y: h * 0.35, vx: 0, vy: 0, r: 22, color: '#ef4444' },
+          { id: 'b2', label: 'Rival 2', team: 'B', isLocal: false, x: w * 0.76, y: h * 0.65, vx: 0, vy: 0, r: 22, color: '#f87171' }
+        ];
+      }
+
+      return [
+        { id: 'p1', label: 'Tú', team: 'A', isLocal: true, x: w * 0.28, y: h * 0.5, vx: 0, vy: 0, r: 24, color: '#3b82f6' },
+        { id: 'b1', label: 'Rival', team: 'B', isLocal: false, x: w * 0.72, y: h * 0.5, vx: 0, vy: 0, r: 24, color: '#ef4444' }
+      ];
+    }
+
+    gameState.balls = createBallsForMode(gameState.mode);
 
     modeButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (state.buscando) return;
+        if (gameState.searching || gameState.countdownRunning) return;
+
         modeButtons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        state.modo = btn.dataset.mode;
-        actualizarTextoEstado('Seleccionado');
-
-        // Si usas sockets, avisa el cambio de modo aquí:
-        // socket.emit('seleccionar_modo', { modo: state.modo });
+        gameState.mode = btn.dataset.mode;
+        gameState.matchActive = false;
+        gameState.controlsLocked = true;
+        gameState.balls = createBallsForMode(gameState.mode);
+        setStatus('Listo');
       });
     });
 
-    function mostrarPulsoTexto(texto, esInicio = false) {
-      countdownText.classList.remove('pop', 'start-banner');
-      countdownText.textContent = texto;
-      if (esInicio) {
-        countdownText.classList.add('start-banner');
+    function showBannerStep(label, isGo = false) {
+      countdownBanner.classList.remove('show', 'go');
+      countdownBanner.textContent = label;
+      if (isGo) {
+        countdownBanner.classList.add('go');
       }
-      // Forzar reflow para reanimar cada número
-      void countdownText.offsetWidth;
-      countdownText.classList.add('pop');
+      void countdownBanner.offsetWidth;
+      countdownBanner.classList.add('show');
     }
 
     /**
-     * Inicia la cuenta regresiva 3 -> 2 -> 1 -> ¡EMPEZAR!
-     * Bloquea controles hasta que aparece "¡EMPEZAR!" y arranca la partida.
+     * Dispara el countdown 3 -> 2 -> 1 -> ¡EMPEZAR!
+     * Llama a window.startOnlineCountdown(modo) cuando tu servidor encuentre jugador(es).
      */
-    function iniciarCuentaRegresivaOnline(onStartCallback) {
-      state.buscando = false;
-      state.controlesBloqueados = true;
-      btnBuscarOnline.disabled = false;
-      btnBuscarOnline.textContent = 'Buscar partida online';
+    window.startOnlineCountdown = function (confirmedMode) {
+      if (confirmedMode === '1v1' || confirmedMode === '2v2') {
+        gameState.mode = confirmedMode;
+        modeButtons.forEach((b) => b.classList.toggle('active', b.dataset.mode === gameState.mode));
+      }
 
-      const secuencia = ['3', '2', '1', '¡EMPEZAR!'];
-      let paso = 0;
+      gameState.searching = false;
+      gameState.countdownRunning = true;
+      gameState.controlsLocked = true;
+      gameState.matchActive = false;
+      gameState.balls = createBallsForMode(gameState.mode);
 
-      overlay.classList.add('visible');
-      actualizarTextoEstado('¡Jugador encontrado! Preparando...');
-      mostrarPulsoTexto(secuencia[paso], false);
+      btnPlayOnline.disabled = false;
+      btnPlayOnline.textContent = 'Buscar partida online';
 
-      const intervalo = setInterval(() => {
-        paso += 1;
+      const sequence = ['3', '2', '1', '¡EMPEZAR!'];
+      let stepIndex = 0;
 
-        if (paso < secuencia.length - 1) {
-          mostrarPulsoTexto(secuencia[paso], false);
-        } else if (paso === secuencia.length - 1) {
-          mostrarPulsoTexto(secuencia[paso], true);
-          actualizarTextoEstado('¡En juego!');
-          state.controlesBloqueados = false;
-          state.partidaActiva = true;
+      countdownOverlay.classList.add('active');
+      setStatus('¡Jugador encontrado! Cuenta regresiva...');
+      showBannerStep(sequence[stepIndex], false);
 
-          if (typeof onStartCallback === 'function') {
-            onStartCallback();
-          }
+      const timer = setInterval(() => {
+        stepIndex += 1;
+
+        if (stepIndex < sequence.length - 1) {
+          showBannerStep(sequence[stepIndex], false);
+        } else if (stepIndex === sequence.length - 1) {
+          showBannerStep(sequence[stepIndex], true);
+          gameState.controlsLocked = false;
+          gameState.matchActive = true;
+          setStatus('¡En partida!');
         } else {
-          clearInterval(intervalo);
-          overlay.classList.remove('visible');
-          countdownText.classList.remove('pop', 'start-banner');
+          clearInterval(timer);
+          gameState.countdownRunning = false;
+          countdownOverlay.classList.remove('active');
+          countdownBanner.classList.remove('show', 'go');
         }
       }, 900);
-    }
-
-    /**
-     * Llama a esta función cuando tu servidor/matchmaking confirme que encontró jugadores.
-     * En 2v2 espera 4 jugadores; en 1v1 espera 2.
-     */
-    window.onJugadorEncontradoOnline = function (modoConfirmado) {
-      if (modoConfirmado && (modoConfirmado === '1v1' || modoConfirmado === '2v2')) {
-        state.modo = modoConfirmado;
-        modeButtons.forEach((b) => b.classList.toggle('active', b.dataset.mode === state.modo));
-      }
-
-      iniciarCuentaRegresivaOnline(() => {
-        // Aquí arrancas el bucle o permites mover las bolas/jugadores
-        console.log(`Partida ${state.modo} iniciada.`);
-      });
     };
 
-    btnBuscarOnline.addEventListener('click', () => {
-      if (state.buscando) return;
+    btnPlayOnline.addEventListener('click', () => {
+      if (gameState.searching || gameState.countdownRunning) return;
 
-      const jugadoresNecesarios = state.modo === '2v2' ? 4 : 2;
-      state.buscando = true;
-      btnBuscarOnline.disabled = true;
-      btnBuscarOnline.textContent = 'Buscando...';
-      actualizarTextoEstado(`Buscando sala (${jugadoresNecesarios} jugadores)...`);
+      const requiredPlayers = gameState.mode === '2v2' ? 4 : 2;
+      gameState.searching = true;
+      btnPlayOnline.disabled = true;
+      btnPlayOnline.textContent = 'Buscando...';
+      setStatus(`Buscando (${requiredPlayers} jugadores)...`);
 
-      // Conecta aquí tu evento real de matchmaking, por ejemplo:
-      // socket.emit('buscar_partida', { modo: state.modo });
-      // y cuando el servidor responda 'partida_lista', llama a:
-      // window.onJugadorEncontradoOnline(data.modo);
+      // Conecta aquí tu WebSocket / servidor real:
+      // socket.emit('find_match', { mode: gameState.mode });
+      // Cuando el servidor confirme sala llena, llama:
+      // window.startOnlineCountdown(payload.mode);
 
-      // Simulación local de prueba (quita este setTimeout cuando conectes tu socket):
       setTimeout(() => {
-        if (state.buscando) {
-          window.onJugadorEncontradoOnline(state.modo);
+        if (gameState.searching) {
+          window.startOnlineCountdown(gameState.mode);
         }
       }, 1500);
     });
+
+    function updatePhysics() {
+      const accel = 0.55;
+      const friction = 0.94;
+
+      for (const ball of gameState.balls) {
+        if (ball.isLocal && !gameState.controlsLocked) {
+          if (keysPressed.has('KeyW') || keysPressed.has('ArrowUp')) ball.vy -= accel;
+          if (keysPressed.has('KeyS') || keysPressed.has('ArrowDown')) ball.vy += accel;
+          if (keysPressed.has('KeyA') || keysPressed.has('ArrowLeft')) ball.vx -= accel;
+          if (keysPressed.has('KeyD') || keysPressed.has('ArrowRight')) ball.vx += accel;
+        }
+
+        ball.vx *= friction;
+        ball.vy *= friction;
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        if (ball.x - ball.r < 0) {
+          ball.x = ball.r;
+          ball.vx *= -0.7;
+        }
+        if (ball.x + ball.r > canvas.width) {
+          ball.x = canvas.width - ball.r;
+          ball.vx *= -0.7;
+        }
+        if (ball.y - ball.r < 0) {
+          ball.y = ball.r;
+          ball.vy *= -0.7;
+        }
+        if (ball.y + ball.r > canvas.height) {
+          ball.y = canvas.height - ball.r;
+          ball.vy *= -0.7;
+        }
+      }
+
+      // Colisiones básicas entre bolas
+      for (let i = 0; i < gameState.balls.length; i++) {
+        for (let j = i + 1; j < gameState.balls.length; j++) {
+          const a = gameState.balls[i];
+          const b = gameState.balls[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = a.r + b.r;
+
+          if (dist > 0 && dist < minDist) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const overlap = (minDist - dist) / 2;
+
+            a.x -= nx * overlap;
+            a.y -= ny * overlap;
+            b.x += nx * overlap;
+            b.y += ny * overlap;
+
+            const relVx = b.vx - a.vx;
+            const relVy = b.vy - a.vy;
+            const sepVel = relVx * nx + relVy * ny;
+
+            if (sepVel < 0) {
+              const impulse = -sepVel * 0.85;
+              a.vx -= nx * impulse;
+              a.vy -= ny * impulse;
+              b.vx += nx * impulse;
+              b.vy += ny * impulse;
+            }
+          }
+        }
+      }
+    }
+
+    function drawArena() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Línea central y círculo de centro
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2, 0);
+      ctx.lineTo(canvas.width / 2, canvas.height);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(canvas.width / 2, canvas.height / 2, 68, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      for (const ball of gameState.balls) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fillStyle = ball.color;
+        ctx.fill();
+        ctx.lineWidth = ball.isLocal ? 3 : 2;
+        ctx.strokeStyle = ball.isLocal ? '#ffffff' : 'rgba(255, 255, 255, 0.45)';
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(ball.label, ball.x, ball.y - ball.r - 7);
+        ctx.restore();
+      }
+    }
+
+    function loop() {
+      updatePhysics();
+      drawArena();
+      requestAnimationFrame(loop);
+    }
+
+    loop();
   </script>
 </body>
 </html>
