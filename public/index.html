@@ -97,43 +97,6 @@
       color: #052e16;
       border-color: #86efac;
     }
-    button.format-btn.active {
-      background: var(--accent);
-      color: #082f49;
-      border-color: #7dd3fc;
-    }
-    .ball-picker {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px 8px;
-    }
-    .ball-picker-label {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--muted);
-    }
-    .ball-chip {
-      width: 26px;
-      height: 26px;
-      padding: 0;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 900;
-      color: #0f172a;
-    }
-    .ball-chip.active {
-      border-color: #ffffff;
-      box-shadow: 0 0 0 2px var(--accent);
-      transform: scale(1.08);
-    }
     main {
       width: 100%;
       max-width: 1140px;
@@ -336,13 +299,39 @@
       gap: 6px;
       font-size: 0.85rem;
     }
-    .chat-msg { line-height: 1.35; word-break: break-word; }
-    .chat-author { font-weight: 800; color: var(--accent); }
-    .chat-time { font-size: 0.72rem; color: var(--muted); margin-left: 4px; }
-    .chat-form { margin-top: 8px; display: flex; gap: 6px; }
-    .chat-form input { flex: 1; min-width: 0; }
-    .quick-chats { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
-    .quick-chats button { padding: 4px 8px; font-size: 0.78rem; background: var(--panel-2); }
+    .chat-msg {
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .chat-author {
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .chat-time {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .chat-form {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+    }
+    .chat-form input {
+      flex: 1;
+      min-width: 0;
+    }
+    .quick-chats {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .quick-chats button {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      background: var(--panel-2);
+    }
   </style>
 </head>
 <body>
@@ -370,15 +359,6 @@
           <input id="playerName" type="text" maxlength="16" placeholder="Tu nombre" />
           <button id="btnFootball" class="mode-btn active" type="button">⚽ Fútbol</button>
           <button id="btnBattle" class="mode-btn" type="button">⚔️ Batalla</button>
-          <button id="btn1v1" class="format-btn active" type="button">1v1</button>
-          <button id="btn2v2" class="format-btn" type="button">2v2</button>
-          <div id="ballPicker" class="ball-picker" aria-label="Elegir bola">
-            <span id="ballPickerLabel" class="ball-picker-label">Bola:</span>
-            <button type="button" class="ball-chip" data-color-id="col_blue" style="background:#38bdf8" title="Azul Cielo">●</button>
-            <button type="button" class="ball-chip" data-color-id="col_gold" style="background:#facc15" title="Oro Real">★</button>
-            <button type="button" class="ball-chip" data-color-id="col_emerald" style="background:#22c55e" title="Esmeralda">♛</button>
-            <button type="button" class="ball-chip" data-color-id="col_neon" style="background:#f472b6" title="Neón Rosa">🔥</button>
-          </div>
         </div>
         <div class="group">
           <button id="btnFindMatch" class="primary" type="button">Buscar Rival Online</button>
@@ -464,7 +444,6 @@
         namePlaceholder: "Tu nombre",
         football: "⚽ Fútbol",
         battle: "⚔️ Batalla",
-        ballPickerLabel: "Bola:",
         findMatch: "Buscar Rival Online",
         searching: "Buscando rival...",
         botMode: "Práctica vs Bot",
@@ -496,11 +475,18 @@
         superReady: "🌟 SUPER LISTO",
         superCharging: "⚡ Cargando",
         superUsed: "🌟 ¡SUPERPODER ACTIVADO!",
-        kickUsed: "⚡ ¡GOLPE!",
         items: {
-          skin_classic: "Clásica", skin_star: "Estrella ★", skin_crown: "Real ♛", skin_fire: "Fuego 🔥",
-          col_blue: "Azul Cielo", col_gold: "Oro Real", col_emerald: "Esmeralda", col_neon: "Neón Rosa",
-          pow_turbo: "Turbo Rayo", pow_mega: "Megabomba", pow_shield: "Escudo Aura"
+          skin_classic: "Clásica",
+          skin_star: "Estrella ★",
+          skin_crown: "Real ♛",
+          skin_fire: "Fuego 🔥",
+          col_blue: "Azul Cielo",
+          col_gold: "Oro Real",
+          col_emerald: "Esmeralda",
+          col_neon: "Neón Rosa",
+          pow_turbo: "Turbo Rayo",
+          pow_mega: "Megabomba",
+          pow_shield: "Escudo Aura"
         }
       },
       en: {
@@ -510,7 +496,6 @@
         namePlaceholder: "Your name",
         football: "⚽ Football",
         battle: "⚔️ Battle",
-        ballPickerLabel: "Ball:",
         findMatch: "Find Online Match",
         searching: "Searching opponent...",
         botMode: "Practice vs Bot",
@@ -542,11 +527,18 @@
         superReady: "🌟 SUPER READY",
         superCharging: "⚡ Charging",
         superUsed: "🌟 SUPERPOWER ACTIVATED!",
-        kickUsed: "⚡ STRIKE!",
         items: {
-          skin_classic: "Classic", skin_star: "Star ★", skin_crown: "Royal ♛", skin_fire: "Flame 🔥",
-          col_blue: "Sky Blue", col_gold: "Royal Gold", col_emerald: "Emerald", col_neon: "Neon Pink",
-          pow_turbo: "Lightning Turbo", pow_mega: "Mega Blast", pow_shield: "Aura Shield"
+          skin_classic: "Classic",
+          skin_star: "Star ★",
+          skin_crown: "Royal ♛",
+          skin_fire: "Flame 🔥",
+          col_blue: "Sky Blue",
+          col_gold: "Royal Gold",
+          col_emerald: "Emerald",
+          col_neon: "Neon Pink",
+          pow_turbo: "Lightning Turbo",
+          pow_mega: "Mega Blast",
+          pow_shield: "Aura Shield"
         }
       },
       pt: {
@@ -556,7 +548,6 @@
         namePlaceholder: "Seu nome",
         football: "⚽ Futebol",
         battle: "⚔️ Batalha",
-        ballPickerLabel: "Bola:",
         findMatch: "Buscar Rival Online",
         searching: "Procurando rival...",
         botMode: "Treino vs Bot",
@@ -588,11 +579,18 @@
         superReady: "🌟 SUPER PRONTO",
         superCharging: "⚡ Carregando",
         superUsed: "🌟 SUPERPODER ATIVADO!",
-        kickUsed: "⚡ GOLPE!",
         items: {
-          skin_classic: "Clássica", skin_star: "Estrela ★", skin_crown: "Real ♛", skin_fire: "Fogo 🔥",
-          col_blue: "Azul Céu", col_gold: "Ouro Real", col_emerald: "Esmeralda", col_neon: "Rosa Neon",
-          pow_turbo: "Turbo Raio", pow_mega: "Mega Impacto", pow_shield: "Escudo Aura"
+          skin_classic: "Clássica",
+          skin_star: "Estrela ★",
+          skin_crown: "Real ♛",
+          skin_fire: "Fogo 🔥",
+          col_blue: "Azul Céu",
+          col_gold: "Ouro Real",
+          col_emerald: "Esmeralda",
+          col_neon: "Rosa Neon",
+          pow_turbo: "Turbo Raio",
+          pow_mega: "Mega Impacto",
+          pow_shield: "Escudo Aura"
         }
       },
       nl: {
@@ -602,7 +600,6 @@
         namePlaceholder: "Jouw naam",
         football: "⚽ Voetbal",
         battle: "⚔️ Strijd",
-        ballPickerLabel: "Bal:",
         findMatch: "Zoek Online Tegenstander",
         searching: "Tegenstander zoeken...",
         botMode: "Oefenen vs Bot",
@@ -634,11 +631,18 @@
         superReady: "🌟 SUPER KLAAR",
         superCharging: "⚡ Laden",
         superUsed: "🌟 SUPERKRACHT ACTIEF!",
-        kickUsed: "⚡ KLAP!",
         items: {
-          skin_classic: "Klassiek", skin_star: "Ster ★", skin_crown: "Koninklijk ♛", skin_fire: "Vuur 🔥",
-          col_blue: "Hemelsblauw", col_gold: "Koningsgoud", col_emerald: "Smaragd", col_neon: "Neonroze",
-          pow_turbo: "Bliksem Turbo", pow_mega: "Mega Klop", pow_shield: "Aura Schild"
+          skin_classic: "Klassiek",
+          skin_star: "Ster ★",
+          skin_crown: "Koninklijk ♛",
+          skin_fire: "Vuur 🔥",
+          col_blue: "Hemelsblauw",
+          col_gold: "Koningsgoud",
+          col_emerald: "Smaragd",
+          col_neon: "Neonroze",
+          pow_turbo: "Bliksem Turbo",
+          pow_mega: "Mega Klop",
+          pow_shield: "Aura Schild"
         }
       },
       fr: {
@@ -648,7 +652,6 @@
         namePlaceholder: "Ton pseudo",
         football: "⚽ Football",
         battle: "⚔️ Combat",
-        ballPickerLabel: "Balle :",
         findMatch: "Trouver un Adversaire",
         searching: "Recherche d'adversaire...",
         botMode: "Entraînement Bot",
@@ -680,11 +683,18 @@
         superReady: "🌟 SUPER PRÊT",
         superCharging: "⚡ Charge",
         superUsed: "🌟 SUPER-POUVOIR ACTIVÉ !",
-        kickUsed: "⚡ FRAPPE !",
         items: {
-          skin_classic: "Classique", skin_star: "Étoile ★", skin_crown: "Royal ♛", skin_fire: "Feu 🔥",
-          col_blue: "Bleu Ciel", col_gold: "Or Royal", col_emerald: "Émeraude", col_neon: "Rose Néon",
-          pow_turbo: "Turbo Éclair", pow_mega: "Méga Choc", pow_shield: "Bouclier Aura"
+          skin_classic: "Classique",
+          skin_star: "Étoile ★",
+          skin_crown: "Royal ♛",
+          skin_fire: "Feu 🔥",
+          col_blue: "Bleu Ciel",
+          col_gold: "Or Royal",
+          col_emerald: "Émeraude",
+          col_neon: "Rose Néon",
+          pow_turbo: "Turbo Éclair",
+          pow_mega: "Méga Choc",
+          pow_shield: "Bouclier Aura"
         }
       }
     };
@@ -740,10 +750,6 @@
     const connText = document.getElementById("connText");
     const btnFootball = document.getElementById("btnFootball");
     const btnBattle = document.getElementById("btnBattle");
-    const btn1v1 = document.getElementById("btn1v1");
-    const btn2v2 = document.getElementById("btn2v2");
-    const ballPickerLabel = document.getElementById("ballPickerLabel");
-    const ballChips = document.querySelectorAll(".ball-chip[data-color-id]");
     const btnFindMatch = document.getElementById("btnFindMatch");
     const btnBot = document.getElementById("btnBot");
     const btnAction = document.getElementById("btnAction");
@@ -770,14 +776,12 @@
 
     let isConnected = false;
     let mode = "football";
-    let teamFormat = "1v1";
     let onlineState = "practice";
     let myRole = "p1";
     let opponentName = "Bot";
     let cachedRanking = [];
     let cachedMessages = [];
     let activeTab = "skins";
-    const effects = [];
 
     function t(key) {
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key;
@@ -795,39 +799,6 @@
     function getMyGlyph() {
       const found = SHOP_CATALOG.skins.find((s) => s.id === equipped.skin);
       return found ? found.glyph : "P1";
-    }
-
-    function syncBallPickerUI() {
-      ballChips.forEach((chip) => {
-        chip.classList.toggle("active", chip.dataset.colorId === equipped.color);
-      });
-    }
-
-    function selectBallColor(colorId) {
-      if (!SHOP_CATALOG.colors.some((c) => c.id === colorId)) return;
-      equipped.color = colorId;
-      if (!owned.includes(colorId)) owned.push(colorId);
-      saveLocal();
-      syncBallPickerUI();
-      renderShop();
-    }
-
-    ballChips.forEach((chip) => {
-      chip.addEventListener("click", () => selectBallColor(chip.dataset.colorId));
-    });
-
-    function spawnRing(x, y, color, radius = 42) {
-      effects.push({ x, y, color, r: 10, maxR: radius, alpha: 0.9 });
-    }
-
-    function showBanner(title, sub = "", ms = 1500) {
-      bannerTitle.textContent = title;
-      bannerSub.textContent = sub;
-      banner.classList.remove("hidden");
-      clearTimeout(showBanner._timer);
-      if (ms > 0) {
-        showBanner._timer = setTimeout(() => banner.classList.add("hidden"), ms);
-      }
     }
 
     function pushMessage(msg) {
@@ -872,28 +843,6 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    function renderRanking(list) {
-      cachedRanking = Array.isArray(list) ? list : [];
-      rankingList.innerHTML = "";
-      if (!cachedRanking.length) {
-        const li = document.createElement("li");
-        li.textContent = t("emptyRanking");
-        rankingList.appendChild(li);
-        return;
-      }
-      cachedRanking.slice(0, 8).forEach((entry, idx) => {
-        const li = document.createElement("li");
-        const left = document.createElement("span");
-        left.textContent = `#${idx + 1} ${entry.name || t("playerDefault")}`;
-        const right = document.createElement("span");
-        right.className = "crowns";
-        right.textContent = `${entry.crowns || 0} 👑`;
-        li.appendChild(left);
-        li.appendChild(right);
-        rankingList.appendChild(li);
-      });
-    }
-
     function renderShop() {
       myCrownsEl.textContent = myCrowns;
       shopList.innerHTML = "";
@@ -933,7 +882,6 @@
           eqBtn.addEventListener("click", () => {
             equipped[equipKey] = item.id;
             saveLocal();
-            syncBallPickerUI();
             renderShop();
           });
           right.appendChild(eqBtn);
@@ -948,7 +896,6 @@
             owned.push(item.id);
             equipped[equipKey] = item.id;
             saveLocal();
-            syncBallPickerUI();
             renderShop();
           });
           right.appendChild(buyBtn);
@@ -960,45 +907,6 @@
       });
     }
 
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
-    const W = canvas.width;
-    const H = canvas.height;
-
-    const p1 = { x: 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, hp: 100, dashCd: 0, superCharge: 100, shieldTimer: 0, aimX: 1, aimY: 0 };
-    const p2 = { x: W - 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, hp: 100, dashCd: 0, superCharge: 100, shieldTimer: 0, aimX: -1, aimY: 0, botAtkCd: 0 };
-    const ally1 = { x: 170, y: H * 0.28, vx: 0, vy: 0, r: 22, hp: 100, dashCd: 0, superCharge: 50, shieldTimer: 0, aimX: 1, aimY: 0, botAtkCd: 0 };
-    const ally2 = { x: W - 170, y: H * 0.72, vx: 0, vy: 0, r: 22, hp: 100, dashCd: 0, superCharge: 50, shieldTimer: 0, aimX: -1, aimY: 0, botAtkCd: 0 };
-    const ball = { x: W / 2, y: H / 2, vx: 0, vy: 0, r: 15 };
-
-    function getActivePlayers() {
-      return teamFormat === "2v2" ? [p1, p2, ally1, ally2] : [p1, p2];
-    }
-
-    function updateHudLabels() {
-      if (mode === "football") {
-        p1Label.textContent = `P1: ${p1.score}`;
-        p2Label.textContent = `P2: ${p2.score}`;
-      } else {
-        p1Label.textContent = `P1 HP: ${Math.max(0, Math.round(p1.hp))}`;
-        p2Label.textContent = `P2 HP: ${Math.max(0, Math.round(p2.hp))}`;
-      }
-      const me = myRole === "p2" ? p2 : p1;
-      const chargePct = Math.min(100, Math.floor(me.superCharge));
-      superStatus.textContent = chargePct >= 100 ? t("superReady") : `${t("superCharging")} ${chargePct}%`;
-    }
-
-    function updateStatusText() {
-      const fmtLabel = teamFormat === "2v2" ? " · 2v2" : "";
-      if (onlineState === "searching") {
-        matchStatus.textContent = `${t("searching")}${fmtLabel}`;
-      } else if (onlineState === "playing") {
-        matchStatus.textContent = `${t("vsOpponent")} ${opponentName} (${myRole.toUpperCase()})${fmtLabel}`;
-      } else {
-        matchStatus.textContent = `${t("practiceStatus")}${fmtLabel}`;
-      }
-    }
-
     function applyLanguage() {
       document.documentElement.lang = currentLang;
       document.title = t("siteTitle");
@@ -1007,7 +915,6 @@
       nameInput.placeholder = t("namePlaceholder");
       btnFootball.textContent = t("football");
       btnBattle.textContent = t("battle");
-      ballPickerLabel.textContent = t("ballPickerLabel");
       btnFindMatch.textContent = onlineState === "searching" ? t("searching") : t("findMatch");
       btnBot.textContent = t("botMode");
       btnAction.textContent = mode === "football" ? t("actionKick") : t("actionDash");
@@ -1022,10 +929,19 @@
       tabPowers.textContent = t("tabPowers");
       document.getElementById("rankingTitle").textContent = t("rankingTitle");
       updateStatusText();
-      updateHudLabels();
       renderChat();
       renderShop();
       renderRanking(cachedRanking);
+    }
+
+    function updateStatusText() {
+      if (onlineState === "searching") {
+        matchStatus.textContent = t("searching");
+      } else if (onlineState === "playing") {
+        matchStatus.textContent = `${t("vsOpponent")} ${opponentName} (${myRole.toUpperCase()})`;
+      } else {
+        matchStatus.textContent = t("practiceStatus");
+      }
     }
 
     langSelect.addEventListener("change", () => {
@@ -1057,639 +973,489 @@
       renderShop();
     });
 
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const p1 = { x: 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, hp: 100, dashCd: 0, superCharge: 100, shieldTimer: 0 };
+    const p2 = { x: W - 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, hp: 100, dashCd: 0, superCharge: 100, shieldTimer: 0 };
+    const ball = { x: W / 2, y: H / 2, vx: 0, vy: 0, r: 15 };
+
     const keys = { up: false, down: false, left: false, right: false };
 
-    function resetPositions(resetMatch = false) {
-      p1.x = 170; p1.y = H * 0.5; p1.vx = 0; p1.vy = 0; p1.dashCd = 0; p1.shieldTimer = 0; p1.aimX = 1; p1.aimY = 0;
-      p2.x = W - 170; p2.y = H * 0.5; p2.vx = 0; p2.vy = 0; p2.dashCd = 0; p2.shieldTimer = 0; p2.aimX = -1; p2.aimY = 0; p2.botAtkCd = 0;
-      ally1.x = 170; ally1.y = H * 0.28; ally1.vx = 0; ally1.vy = 0; ally1.dashCd = 0; ally1.shieldTimer = 0; ally1.aimX = 1; ally1.aimY = 0; ally1.botAtkCd = 0;
-      ally2.x = W - 170; ally2.y = H * 0.72; ally2.vx = 0; ally2.vy = 0; ally2.dashCd = 0; ally2.shieldTimer = 0; ally2.aimX = -1; ally2.aimY = 0; ally2.botAtkCd = 0;
+    function showBanner(title, sub = "", ms = 1400) {
+      bannerTitle.textContent = title;
+      bannerSub.textContent = sub;
+      banner.classList.remove("hidden");
+      if (ms > 0) {
+        setTimeout(() => banner.classList.add("hidden"), ms);
+      }
+    }
+
+    function resetPositions(fullReset = false) {
+      p1.x = 170; p1.y = H / 2; p1.vx = 0; p1.vy = 0; p1.shieldTimer = 0;
+      p2.x = W - 170; p2.y = H / 2; p2.vx = 0; p2.vy = 0; p2.shieldTimer = 0;
       ball.x = W / 2; ball.y = H / 2; ball.vx = 0; ball.vy = 0;
-      if (resetMatch) {
+      if (fullReset) {
         p1.score = 0; p2.score = 0;
         p1.hp = 100; p2.hp = 100;
-        ally1.hp = 100; ally2.hp = 100;
-        p1.superCharge = 100; p2.superCharge = 100;
       }
-      updateHudLabels();
     }
 
-    function setMode(newMode) {
-      mode = newMode;
-      btnFootball.classList.toggle("active", mode === "football");
-      btnBattle.classList.toggle("active", mode === "battle");
-      btnAction.textContent = mode === "football" ? t("actionKick") : t("actionDash");
+    function triggerAction(actor, target) {
+      if (actor.dashCd > 0) return;
+      actor.dashCd = 26;
+      if (mode === "football") {
+        const dx = ball.x - actor.x;
+        const dy = ball.y - actor.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        if (dist <= actor.r + ball.r + 36) {
+          ball.vx = (dx / dist) * 12;
+          ball.vy = (dy / dist) * 12;
+        }
+      } else {
+        const dx = target.x - actor.x;
+        const dy = target.y - actor.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        actor.vx += (dx / dist) * 10.5;
+        actor.vy += (dy / dist) * 10.5;
+        if (dist <= actor.r + target.r + 24) {
+          if (target.shieldTimer <= 0) target.hp = Math.max(0, target.hp - 18);
+          target.vx += (dx / dist) * 8.5;
+          target.vy += (dy / dist) * 8.5;
+        }
+      }
+    }
+
+    function triggerSuper(actor, target, powerId = equipped.power) {
+      if (actor.superCharge < 100) return;
+      actor.superCharge = 0;
+      showBanner(t("superUsed"), itemName(powerId), 1100);
+
+      if (powerId === "pow_shield") {
+        actor.shieldTimer = 240;
+      } else if (powerId === "pow_mega") {
+        if (mode === "football") {
+          const dx = ball.x - actor.x;
+          const dy = ball.y - actor.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          ball.vx = (dx / dist) * 18;
+          ball.vy = (dy / dist) * 18;
+        } else {
+          const dx = target.x - actor.x;
+          const dy = target.y - actor.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          target.vx += (dx / dist) * 15;
+          target.vy += (dy / dist) * 15;
+          if (target.shieldTimer <= 0) target.hp = Math.max(0, target.hp - 32);
+        }
+      } else {
+        const dx = (mode === "football" ? ball.x : target.x) - actor.x;
+        const dy = (mode === "football" ? ball.y : target.y) - actor.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        actor.vx += (dx / dist) * 16;
+        actor.vy += (dy / dist) * 16;
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement === chatInput || document.activeElement === nameInput) return;
+      const k = e.key.toLowerCase();
+      if (k === "w" || e.key === "ArrowUp") keys.up = true;
+      if (k === "s" || e.key === "ArrowDown") keys.down = true;
+      if (k === "a" || e.key === "ArrowLeft") keys.left = true;
+      if (k === "d" || e.key === "ArrowRight") keys.right = true;
+      if (e.code === "Space") {
+        e.preventDefault();
+        const me = myRole === "p1" ? p1 : p2;
+        const foe = myRole === "p1" ? p2 : p1;
+        triggerAction(me, foe);
+        if (onlineState === "playing") sendState(true, false);
+      }
+      if (k === "e") {
+        const me = myRole === "p1" ? p1 : p2;
+        const foe = myRole === "p1" ? p2 : p1;
+        triggerSuper(me, foe, equipped.power);
+        if (onlineState === "playing") sendState(false, true);
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      const k = e.key.toLowerCase();
+      if (k === "w" || e.key === "ArrowUp") keys.up = false;
+      if (k === "s" || e.key === "ArrowDown") keys.down = false;
+      if (k === "a" || e.key === "ArrowLeft") keys.left = false;
+      if (k === "d" || e.key === "ArrowRight") keys.right = false;
+    });
+
+    document.querySelectorAll("[data-key]").forEach((btn) => {
+      const dir = btn.getAttribute("data-key");
+      const setDir = (val) => (e) => { e.preventDefault(); keys[dir] = val; };
+      btn.addEventListener("pointerdown", setDir(true));
+      btn.addEventListener("pointerup", setDir(false));
+      btn.addEventListener("pointerleave", setDir(false));
+    });
+
+    btnAction.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      const me = myRole === "p1" ? p1 : p2;
+      const foe = myRole === "p1" ? p2 : p1;
+      triggerAction(me, foe);
+      if (onlineState === "playing") sendState(true, false);
+    });
+
+    btnSuper.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      const me = myRole === "p1" ? p1 : p2;
+      const foe = myRole === "p1" ? p2 : p1;
+      triggerSuper(me, foe, equipped.power);
+      if (onlineState === "playing") sendState(false, true);
+    });
+
+    btnFootball.addEventListener("click", () => {
+      mode = "football";
+      btnFootball.classList.add("active");
+      btnBattle.classList.remove("active");
       resetPositions(true);
-    }
+      applyLanguage();
+    });
 
-    function setFormat(newFormat) {
-      teamFormat = newFormat;
-      btn1v1.classList.toggle("active", teamFormat === "1v1");
-      btn2v2.classList.toggle("active", teamFormat === "2v2");
-      updateStatusText();
+    btnBattle.addEventListener("click", () => {
+      mode = "battle";
+      btnBattle.classList.add("active");
+      btnFootball.classList.remove("active");
       resetPositions(true);
-    }
-
-    btnFootball.addEventListener("click", () => setMode("football"));
-    btnBattle.addEventListener("click", () => setMode("battle"));
-    btn1v1.addEventListener("click", () => setFormat("1v1"));
-    btn2v2.addEventListener("click", () => setFormat("2v2"));
-
-    const socket = typeof io === "function" ? io() : null;
-
-    if (socket) {
-      socket.on("connect", () => {
-        isConnected = true;
-        connDot.classList.add("online");
-        connText.textContent = t("online");
-      });
-      socket.on("disconnect", () => {
-        isConnected = false;
-        connDot.classList.remove("online");
-        connText.textContent = t("offline");
-        if (onlineState === "playing") {
-          onlineState = "practice";
-          myRole = "p1";
-          updateStatusText();
-        }
-      });
-      socket.on("chat_history", (list) => {
-        if (Array.isArray(list)) {
-          cachedMessages = [];
-          list.forEach(pushMessage);
-        }
-      });
-      socket.on("chat_message", pushMessage);
-      socket.on("ranking_update", renderRanking);
-      socket.on("match_found", (data = {}) => {
-        onlineState = "playing";
-        myRole = data.role === "p2" ? "p2" : "p1";
-        opponentName = data.opponentName || t("playerDefault");
-        btnFindMatch.textContent = t("findMatch");
-        if (data.format === "1v1" || data.format === "2v2") setFormat(data.format);
-        if (data.mode === "football" || data.mode === "battle") setMode(data.mode);
-        resetPositions(true);
-        updateStatusText();
-        showBanner(`${t("vsOpponent")} ${opponentName}`, "", 1400);
-      });
-      socket.on("opponent_state", (st = {}) => {
-        if (onlineState !== "playing") return;
-        const target = myRole === "p1" ? p2 : p1;
-        if (typeof st.x === "number") target.x = st.x;
-        if (typeof st.y === "number") target.y = st.y;
-        if (typeof st.vx === "number") target.vx = st.vx;
-        if (typeof st.vy === "number") target.vy = st.vy;
-        if (typeof st.hp === "number") target.hp = st.hp;
-        if (typeof st.score === "number") target.score = st.score;
-        if (mode === "football" && myRole === "p1" && st.ball) {
-          ball.x = st.ball.x; ball.y = st.ball.y; ball.vx = st.ball.vx; ball.vy = st.ball.vy;
-        }
-        updateHudLabels();
-      });
-      socket.on("match_win", () => {
-        if (onlineState !== "playing") return;
-        myCrowns += 1;
-        saveLocal();
-        renderShop();
-        showBanner(t("win"), "", 2200);
-        if (socket) socket.emit("crown_earned", { playerId, name: nameInput.value.trim() || t("playerDefault"), crowns: myCrowns });
-        resetPositions(true);
-      });
-      socket.on("opponent_left", () => {
-        if (onlineState === "playing") {
-          onlineState = "practice";
-          myRole = "p1";
-          updateStatusText();
-          showBanner(t("opponentLeft"), "", 2000);
-          resetPositions(true);
-        }
-      });
-    }
-
-    btnFindMatch.addEventListener("click", () => {
-      if (!socket || !isConnected) return;
-      onlineState = "searching";
-      updateStatusText();
-      btnFindMatch.textContent = t("searching");
-      socket.emit("find_match", {
-        playerId,
-        name: nameInput.value.trim() || t("playerDefault"),
-        mode,
-        format: teamFormat
-      });
+      applyLanguage();
     });
 
     btnBot.addEventListener("click", () => {
       onlineState = "practice";
       myRole = "p1";
       opponentName = "Bot";
-      btnFindMatch.textContent = t("findMatch");
-      updateStatusText();
       resetPositions(true);
+      applyLanguage();
     });
 
-    function getAimVector(actor, fallbackTarget) {
-      const mag = Math.hypot(actor.aimX, actor.aimY);
-      if (mag > 0.1) return { x: actor.aimX / mag, y: actor.aimY / mag };
-      if (fallbackTarget) {
-        const dx = fallbackTarget.x - actor.x;
-        const dy = fallbackTarget.y - actor.y;
-        const d = Math.hypot(dx, dy) || 1;
-        return { x: dx / d, y: dy / d };
-      }
-      return { x: actor === p1 || actor === ally1 ? 1 : -1, y: 0 };
-    }
+    const socket = typeof io === "function" ? io({ transports: ["websocket", "polling"] }) : null;
 
-    function resolveBallPlayerCollision(pl) {
-      const dxb = ball.x - pl.x;
-      const dyb = ball.y - pl.y;
-      const distB = Math.hypot(dxb, dyb);
-      const minDistB = pl.r + ball.r;
-
-      if (distB < minDistB) {
-        const nx = distB > 0.001 ? dxb / distB : (pl.x < W / 2 ? 1 : -1);
-        const ny = distB > 0.001 ? dyb / distB : 0;
-
-        // Separa por completo fuera del radio del jugador para evitar que la bola se atraviese
-        ball.x = pl.x + nx * (minDistB + 0.5);
-        ball.y = pl.y + ny * (minDistB + 0.5);
-
-        const rvx = ball.vx - pl.vx;
-        const rvy = ball.vy - pl.vy;
-        const relNormal = rvx * nx + rvy * ny;
-
-        if (relNormal < 0) {
-          const restitution = 0.85;
-          const impulse = -(1 + restitution) * relNormal;
-          ball.vx += nx * impulse;
-          ball.vy += ny * impulse;
-        }
-
-        // Suma impulso de movimiento del jugador sin que atraviese el límite de la bola
-        ball.vx += pl.vx * 0.45 + nx * 2.2;
-        ball.vy += pl.vy * 0.45 + ny * 2.2;
-
-        const bSpeed = Math.hypot(ball.vx, ball.vy);
-        if (bSpeed > 18) {
-          ball.vx = (ball.vx / bSpeed) * 18;
-          ball.vy = (ball.vy / bSpeed) * 18;
-        }
-      }
-    }
-
-    function performStrike(actor, enemies, isBot = false) {
-      if (!actor || actor.dashCd > 0) return;
-      actor.dashCd = 0.45;
-
-      const primaryEnemy = enemies[0] || p2;
-      const aim = getAimVector(actor, mode === "football" ? ball : primaryEnemy);
-      const speedBonus = equipped.power === "pow_turbo" && !isBot ? 1.25 : 1;
-
-      actor.vx = Math.max(-16, Math.min(16, actor.vx + aim.x * 10.5 * speedBonus));
-      actor.vy = Math.max(-16, Math.min(16, actor.vy + aim.y * 10.5 * speedBonus));
-      spawnRing(actor.x + aim.x * actor.r, actor.y + aim.y * actor.r, "#facc15", 36);
-
-      if (mode === "football") {
-        const dx = ball.x - actor.x;
-        const dy = ball.y - actor.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist <= actor.r + ball.r + 38) {
-          const ndx = dist > 0.001 ? dx / dist : aim.x;
-          const ndy = dist > 0.001 ? dy / dist : aim.y;
-          ball.x = actor.x + ndx * (actor.r + ball.r + 1);
-          ball.y = actor.y + ndy * (actor.r + ball.r + 1);
-          ball.vx = Math.max(-18, Math.min(18, ball.vx + ndx * 13 * speedBonus));
-          ball.vy = Math.max(-18, Math.min(18, ball.vy + ndy * 13 * speedBonus));
-        }
-      } else {
-        for (const en of enemies) {
-          const dx = en.x - actor.x;
-          const dy = en.y - actor.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist <= actor.r + en.r + 40) {
-            const ndx = dist > 0.001 ? dx / dist : aim.x;
-            const ndy = dist > 0.001 ? dy / dist : aim.y;
-            en.x += ndx * 4;
-            en.y += ndy * 4;
-            en.vx = Math.max(-16, Math.min(16, en.vx + ndx * 12));
-            en.vy = Math.max(-16, Math.min(16, en.vy + ndy * 12));
-            if (en.shieldTimer <= 0) {
-              en.hp -= isBot ? 8 : 15;
-              spawnRing(en.x, en.y, "#ef4444", 38);
-            }
-          }
-        }
-      }
-    }
-
-    function triggerPrimaryAction() {
-      const me = myRole === "p2" ? p2 : p1;
-      const enemies = myRole === "p2" ? (teamFormat === "2v2" ? [p1, ally1] : [p1]) : (teamFormat === "2v2" ? [p2, ally2] : [p2]);
-      performStrike(me, enemies, false);
-      if (!isBotActionBannerShown()) {
-        showBanner(t("kickUsed"), "", 550);
-      }
-    }
-
-    function isBotActionBannerShown() {
-      return !banner.classList.contains("hidden");
-    }
-
-    function triggerSuperPower() {
-      const me = myRole === "p2" ? p2 : p1;
-      const enemies = myRole === "p2" ? (teamFormat === "2v2" ? [p1, ally1] : [p1]) : (teamFormat === "2v2" ? [p2, ally2] : [p2]);
-      if (me.superCharge < 100) return;
-      me.superCharge = 0;
-      showBanner(t("superUsed"), "", 1100);
-
-      const aim = getAimVector(me, mode === "football" ? ball : enemies[0]);
-
-      if (equipped.power === "pow_shield") {
-        me.shieldTimer = 4.5;
-        spawnRing(me.x, me.y, "#38bdf8", 54);
-      } else if (equipped.power === "pow_mega") {
-        spawnRing(me.x, me.y, "#ec4899", 68);
-        if (mode === "football") {
-          const dx = ball.x - me.x;
-          const dy = ball.y - me.y;
-          const dist = Math.hypot(dx, dy) || 1;
-          ball.vx = Math.max(-20, Math.min(20, ball.vx + (dx / dist) * 16.5));
-          ball.vy = Math.max(-20, Math.min(20, ball.vy + (dy / dist) * 16.5));
-        } else {
-          for (const en of enemies) {
-            const dx = en.x - me.x;
-            const dy = en.y - me.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 190 && en.shieldTimer <= 0) {
-              en.hp -= 28;
-              const ndx = dist > 0.001 ? dx / dist : aim.x;
-              const ndy = dist > 0.001 ? dy / dist : aim.y;
-              en.vx = Math.max(-18, Math.min(18, en.vx + ndx * 14.5));
-              en.vy = Math.max(-18, Math.min(18, en.vy + ndy * 14.5));
-            }
-          }
-        }
-      } else {
-        me.shieldTimer = 1.5;
-        me.vx = Math.max(-18, Math.min(18, me.vx + aim.x * 15));
-        me.vy = Math.max(-18, Math.min(18, me.vy + aim.y * 15));
-        spawnRing(me.x, me.y, "#facc15", 50);
-      }
-      updateHudLabels();
-    }
-
-    btnAction.addEventListener("click", triggerPrimaryAction);
-    btnSuper.addEventListener("click", triggerSuperPower);
-
-    document.querySelectorAll(".dpad button[data-key]").forEach((btn) => {
-      const k = btn.dataset.key;
-      const down = (e) => { e.preventDefault(); keys[k] = true; };
-      const up = (e) => { e.preventDefault(); keys[k] = false; };
-      btn.addEventListener("pointerdown", down);
-      btn.addEventListener("pointerup", up);
-      btn.addEventListener("pointerleave", up);
-      btn.addEventListener("pointercancel", up);
-    });
-
-    window.addEventListener("keydown", (e) => {
-      if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
-      if (e.code === "KeyW" || e.code === "ArrowUp") keys.up = true;
-      if (e.code === "KeyS" || e.code === "ArrowDown") keys.down = true;
-      if (e.code === "KeyA" || e.code === "ArrowLeft") keys.left = true;
-      if (e.code === "KeyD" || e.code === "ArrowRight") keys.right = true;
-      if (e.code === "Space") { e.preventDefault(); triggerPrimaryAction(); }
-      if (e.code === "KeyE") triggerSuperPower();
-    });
-
-    window.addEventListener("keyup", (e) => {
-      if (e.code === "KeyW" || e.code === "ArrowUp") keys.up = false;
-      if (e.code === "KeyS" || e.code === "ArrowDown") keys.down = false;
-      if (e.code === "KeyA" || e.code === "ArrowLeft") keys.left = false;
-      if (e.code === "KeyD" || e.code === "ArrowRight") keys.right = false;
-    });
-
-    chatForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = chatInput.value.trim();
+    function sendChatText(rawText) {
+      const text = String(rawText || "").trim().slice(0, 140);
       if (!text) return;
-      const payload = {
-        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        name: nameInput.value.trim() || t("playerDefault"),
+      const name = nameInput.value.trim() || t("playerDefault");
+      const msg = {
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        name,
         text,
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       };
-      pushMessage(payload);
-      if (socket && isConnected) socket.emit("chat_message", payload);
+      pushMessage(msg);
+      if (socket) {
+        socket.emit("chat_message", msg);
+      }
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendChatText(chatInput.value);
       chatInput.value = "";
+      chatInput.focus();
     });
 
     document.querySelectorAll("[data-quick]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const text = btn.dataset.quick;
-        const payload = {
-          id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          name: nameInput.value.trim() || t("playerDefault"),
-          text,
-          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-        };
-        pushMessage(payload);
-        if (socket && isConnected) socket.emit("chat_message", payload);
+        sendChatText(btn.getAttribute("data-quick"));
       });
     });
 
-    function stepBot(bot, enemies, dt) {
-      if (!bot) return;
-      if (typeof bot.botAtkCd === "number" && bot.botAtkCd > 0) {
-        bot.botAtkCd = Math.max(0, bot.botAtkCd - dt);
-      }
+    if (socket) {
+      socket.on("connect", () => {
+        isConnected = true;
+        connDot.classList.add("online");
+        socket.emit("get_ranking");
+        applyLanguage();
+      });
 
-      let target = enemies[0] || p1;
-      if (mode === "football") {
-        target = ball;
-      } else if (enemies.length > 1) {
-        let bestDist = Infinity;
-        for (const en of enemies) {
-          const d = Math.hypot(en.x - bot.x, en.y - bot.y);
-          if (d < bestDist) {
-            bestDist = d;
-            target = en;
-          }
+      socket.on("disconnect", () => {
+        isConnected = false;
+        connDot.classList.remove("online");
+        applyLanguage();
+      });
+
+      socket.on("chat_history", (list) => {
+        if (Array.isArray(list)) {
+          list.forEach(pushMessage);
         }
-      }
+      });
 
-      const dx = target.x - bot.x;
-      const dy = target.y - bot.y;
-      const dist = Math.hypot(dx, dy) || 1;
-      bot.aimX = dx / dist;
-      bot.aimY = dy / dist;
+      socket.on("chat_message", (msg) => {
+        pushMessage(msg);
+      });
 
-      const desiredSpeed = mode === "battle" ? 7.2 : 6.8;
-      const targetVx = (dx / dist) * desiredSpeed;
-      const targetVy = (dy / dist) * desiredSpeed;
+      btnFindMatch.addEventListener("click", () => {
+        const name = nameInput.value.trim() || t("playerDefault");
+        onlineState = "searching";
+        applyLanguage();
+        socket.emit("find_match", { mode, name });
+      });
 
-      bot.vx += (targetVx - bot.vx) * 0.25;
-      bot.vy += (targetVy - bot.vy) * 0.25;
+      socket.on("searching_match", () => {
+        onlineState = "searching";
+        applyLanguage();
+      });
 
-      if (dist < 82 && (!bot.botAtkCd || bot.botAtkCd <= 0)) {
-        bot.botAtkCd = mode === "battle" ? 0.9 : 0.75;
-        performStrike(bot, enemies, true);
-      }
+      socket.on("match_found", (data) => {
+        onlineState = "playing";
+        mode = data.mode === "battle" ? "battle" : "football";
+        btnFootball.classList.toggle("active", mode === "football");
+        btnBattle.classList.toggle("active", mode === "battle");
+        myRole = data.role === "p2" ? "p2" : "p1";
+        opponentName = data.opponentName || t("playerDefault");
+        resetPositions(true);
+        applyLanguage();
+        showBanner(`${t("vsOpponent")} ${opponentName}`, myRole.toUpperCase(), 1300);
+      });
+
+      socket.on("opponent_left", () => {
+        onlineState = "practice";
+        myRole = "p1";
+        opponentName = "Bot";
+        resetPositions(true);
+        applyLanguage();
+        showBanner(t("opponentLeft"), "", 1800);
+      });
+
+      socket.on("opponent_state", ({ payload }) => {
+        if (!payload || onlineState !== "playing") return;
+        if (myRole === "p1") {
+          p2.x = payload.p.x; p2.y = payload.p.y; p2.vx = payload.p.vx; p2.vy = payload.p.vy;
+          if (payload.kicked) triggerAction(p2, p1);
+          if (payload.superUsed) triggerSuper(p2, p1, payload.power || "pow_turbo");
+        } else {
+          p1.x = payload.p.x; p1.y = payload.p.y; p1.vx = payload.p.vx; p1.vy = payload.p.vy;
+          if (payload.ball) Object.assign(ball, payload.ball);
+          if (payload.scores) {
+            p1.score = payload.scores.p1; p2.score = payload.scores.p2;
+            p1.hp = payload.scores.hp1; p2.hp = payload.scores.hp2;
+          }
+          if (payload.kicked) triggerAction(p1, p2);
+          if (payload.superUsed) triggerSuper(p1, p2, payload.power || "pow_turbo");
+        }
+      });
+
+      socket.on("ranking_update", renderRanking);
     }
 
-    function handleMatchOutcome(winnerTeam) {
-      const iWon = (myRole === "p1" && winnerTeam === "p1") || (myRole === "p2" && winnerTeam === "p2");
+    function sendState(kicked = false, superUsed = false) {
+      if (!socket || !isConnected) return;
+      const me = myRole === "p1" ? p1 : p2;
+      const payload = {
+        p: { x: me.x, y: me.y, vx: me.vx, vy: me.vy },
+        kicked,
+        superUsed,
+        power: equipped.power
+      };
+      if (myRole === "p1") {
+        payload.ball = { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy };
+        payload.scores = { p1: p1.score, p2: p2.score, hp1: p1.hp, hp2: p2.hp };
+      }
+      socket.emit("match_state", payload);
+    }
+
+    function handleMatchEnd(iWon) {
       if (onlineState === "playing") {
         if (iWon) {
           myCrowns += 1;
           saveLocal();
           renderShop();
-          showBanner(t("win"), "", 2200);
-          if (socket) socket.emit("crown_earned", { playerId, name: nameInput.value.trim() || t("playerDefault"), crowns: myCrowns });
+          if (socket && isConnected) {
+            socket.emit("submit_crowns", {
+              playerId,
+              name: nameInput.value.trim() || t("playerDefault"),
+              crownsAdd: 1,
+              winsAdd: 1
+            });
+          }
+          showBanner(t("win"), "", 1800);
         } else {
           showBanner(t("lose"), "", 1800);
         }
       } else {
-        showBanner(winnerTeam === "p1" ? t("practiceWin") : t("lose"), "", 1800);
+        // Contra la IA / Bot no se otorgan coronas ni puntos
+        showBanner(iWon ? t("practiceWin") : t("lose"), "", 1800);
       }
-      resetPositions(true);
     }
 
-    function updateGame(dt) {
-      const me = myRole === "p2" ? p2 : p1;
-      const activePlayers = getActivePlayers();
+    function renderRanking(list) {
+      cachedRanking = Array.isArray(list) ? list : [];
+      rankingList.innerHTML = "";
+      if (!cachedRanking.length) {
+        const li = document.createElement("li");
+        li.textContent = t("emptyRanking");
+        rankingList.appendChild(li);
+        return;
+      }
+      cachedRanking.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span>#${idx + 1} ${item.name}</span><span class="crowns">👑 ${item.crowns || 0}</span>`;
+        rankingList.appendChild(li);
+      });
+    }
 
-      let mx = 0;
-      let my = 0;
-      if (keys.up) my -= 1;
-      if (keys.down) my += 1;
-      if (keys.left) mx -= 1;
-      if (keys.right) mx += 1;
+    function resolveCircleCollision(a, b, bounce = 0.85) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy);
+      const minDist = a.r + b.r;
+      if (dist > 0 && dist < minDist) {
+        const nx = dx / dist;
+        const ny = dy / dist;
+        const overlap = (minDist - dist) / 2;
+        a.x -= nx * overlap; a.y -= ny * overlap;
+        b.x += nx * overlap; b.y += ny * overlap;
 
-      const moveSpeed = 7.6;
-      if (mx !== 0 || my !== 0) {
-        const mag = Math.hypot(mx, my);
-        mx /= mag;
-        my /= mag;
-        me.aimX = mx;
-        me.aimY = my;
-        const desiredVx = mx * moveSpeed;
-        const desiredVy = my * moveSpeed;
-        me.vx += (desiredVx - me.vx) * 0.35;
-        me.vy += (desiredVy - me.vy) * 0.35;
+        const rvx = b.vx - a.vx;
+        const rvy = b.vy - a.vy;
+        const velAlongNormal = rvx * nx + rvy * ny;
+        if (velAlongNormal < 0) {
+          const imp = -(1 + bounce) * velAlongNormal * 0.5;
+          a.vx -= imp * nx; a.vy -= imp * ny;
+          b.vx += imp * nx; b.vy += imp * ny;
+        }
+      }
+    }
+
+    let syncTick = 0;
+    function update() {
+      const me = myRole === "p1" ? p1 : p2;
+      const accel = 0.74;
+      if (keys.up) me.vy -= accel;
+      if (keys.down) me.vy += accel;
+      if (keys.left) me.vx -= accel;
+      if (keys.right) me.vx += accel;
+
+      if (onlineState !== "playing") {
+        const targetX = mode === "football" ? Math.max(W * 0.52, ball.x + 24) : p1.x;
+        const targetY = mode === "football" ? ball.y : p1.y;
+        const dx = targetX - p2.x;
+        const dy = targetY - p2.y;
+        const d = Math.hypot(dx, dy) || 1;
+        p2.vx += (dx / d) * 0.44;
+        p2.vy += (dy / d) * 0.44;
+        if (d < 62 && p2.dashCd === 0) triggerAction(p2, p1);
       }
 
-      if (onlineState === "practice") {
-        stepBot(p2, teamFormat === "2v2" ? [p1, ally1] : [p1], dt);
-        if (teamFormat === "2v2") {
-          stepBot(ally1, [p2, ally2], dt);
-          stepBot(ally2, [p1, ally1], dt);
-        }
-      } else if (onlineState === "playing" && teamFormat === "2v2") {
-        stepBot(ally1, [p2, ally2], dt);
-        stepBot(ally2, [p1, ally1], dt);
-      }
-
-      for (const pl of activePlayers) {
-        if (pl.dashCd > 0) pl.dashCd = Math.max(0, pl.dashCd - dt);
-        if (pl.shieldTimer > 0) pl.shieldTimer = Math.max(0, pl.shieldTimer - dt);
-        pl.superCharge = Math.min(100, pl.superCharge + dt * 18);
-
-        const speed = Math.hypot(pl.vx, pl.vy);
-        if (speed > 16) {
-          pl.vx = (pl.vx / speed) * 16;
-          pl.vy = (pl.vy / speed) * 16;
-        }
-
-        pl.vx *= 0.91;
-        pl.vy *= 0.91;
+      [p1, p2].forEach((pl) => {
+        if (pl.dashCd > 0) pl.dashCd--;
+        if (pl.shieldTimer > 0) pl.shieldTimer--;
+        pl.superCharge = Math.min(100, pl.superCharge + 0.14);
+        pl.vx *= 0.88;
+        pl.vy *= 0.88;
         pl.x += pl.vx;
         pl.y += pl.vy;
+        pl.x = Math.max(pl.r + 12, Math.min(W - pl.r - 12, pl.x));
+        pl.y = Math.max(pl.r + 12, Math.min(H - pl.r - 12, pl.y));
+      });
 
-        if (pl.x - pl.r < 0) { pl.x = pl.r; pl.vx = Math.abs(pl.vx) * 0.65; }
-        if (pl.x + pl.r > W) { pl.x = W - pl.r; pl.vx = -Math.abs(pl.vx) * 0.65; }
-        if (pl.y - pl.r < 0) { pl.y = pl.r; pl.vy = Math.abs(pl.vy) * 0.65; }
-        if (pl.y + pl.r > H) { pl.y = H - pl.r; pl.vy = -Math.abs(pl.vy) * 0.65; }
-      }
+      const pct = Math.floor(me.superCharge);
+      superStatus.textContent = pct >= 100 ? t("superReady") : `${t("superCharging")} ${pct}%`;
+      btnSuper.disabled = pct < 100;
 
-      for (let i = 0; i < activePlayers.length; i++) {
-        for (let j = i + 1; j < activePlayers.length; j++) {
-          const a = activePlayers[i];
-          const b = activePlayers[j];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const dist = Math.hypot(dx, dy);
-          const minDist = a.r + b.r;
-          if (dist > 0.001 && dist < minDist) {
-            const nx = dx / dist;
-            const ny = dy / dist;
-            const overlap = (minDist - dist) * 0.52;
-            a.x -= nx * overlap;
-            a.y -= ny * overlap;
-            b.x += nx * overlap;
-            b.y += ny * overlap;
-
-            const rvx = b.vx - a.vx;
-            const rvy = b.vy - a.vy;
-            const relNormalVel = rvx * nx + rvy * ny;
-            if (relNormalVel < 0) {
-              const bounce = -relNormalVel * 0.65;
-              a.vx -= nx * bounce;
-              a.vy -= ny * bounce;
-              b.vx += nx * bounce;
-              b.vy += ny * bounce;
-              a.superCharge = Math.min(100, a.superCharge + 4);
-              b.superCharge = Math.min(100, b.superCharge + 4);
-
-              const aIsTeam1 = a === p1 || a === ally1;
-              const bIsTeam1 = b === p1 || b === ally1;
-              if (mode === "battle" && aIsTeam1 !== bIsTeam1 && (onlineState === "practice" || myRole === "p1")) {
-                if (b.shieldTimer <= 0) b.hp -= 6;
-                if (a.shieldTimer <= 0) a.hp -= 6;
-              }
-            }
-          }
-        }
-      }
-
-      if (mode === "battle" && (onlineState === "practice" || myRole === "p1")) {
-        const team1Hp = teamFormat === "2v2" ? Math.max(p1.hp, ally1.hp) : p1.hp;
-        const team2Hp = teamFormat === "2v2" ? Math.max(p2.hp, ally2.hp) : p2.hp;
-        if (team2Hp <= 0) {
-          handleMatchOutcome("p1");
-        } else if (team1Hp <= 0) {
-          handleMatchOutcome("p2");
-        }
-      }
+      resolveCircleCollision(p1, p2, 0.9);
 
       if (mode === "football") {
+        resolveCircleCollision(p1, ball, 1.05);
+        resolveCircleCollision(p2, ball, 1.05);
+
         ball.vx *= 0.985;
         ball.vy *= 0.985;
         ball.x += ball.vx;
         ball.y += ball.vy;
 
-        for (const pl of activePlayers) {
-          resolveBallPlayerCollision(pl);
-        }
-
-        if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy = Math.abs(ball.vy) * 0.8; }
-        if (ball.y + ball.r > H) { ball.y = H - ball.r; ball.vy = -Math.abs(ball.vy) * 0.8; }
-
         const goalTop = H * 0.32;
-        const goalBottom = H * 0.68;
-        const inGoalY = ball.y > goalTop && ball.y < goalBottom;
+        const goalBot = H * 0.68;
 
-        if (ball.x - ball.r < 0) {
-          if (inGoalY) {
-            p2.score += 1;
-            showBanner(t("goal"), "P2", 1400);
-            if (p2.score >= 5) {
-              handleMatchOutcome("p2");
-            } else {
-              resetPositions(false);
+        if (ball.y - ball.r < 12) { ball.y = 12 + ball.r; ball.vy *= -0.85; }
+        if (ball.y + ball.r > H - 12) { ball.y = H - 12 - ball.r; ball.vy *= -0.85; }
+
+        if (ball.x - ball.r < 12) {
+          if (ball.y > goalTop && ball.y < goalBot) {
+            p2.score++;
+            showBanner(t("goal"));
+            resetPositions(false);
+            if (p2.score >= 3) {
+              const iWon = myRole === "p2";
+              handleMatchEnd(iWon);
+              resetPositions(true);
             }
           } else {
-            ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.8;
+            ball.x = 12 + ball.r;
+            ball.vx *= -0.85;
           }
         }
 
-        if (ball.x + ball.r > W) {
-          if (inGoalY) {
-            p1.score += 1;
-            showBanner(t("goal"), "P1", 1400);
-            if (p1.score >= 5) {
-              handleMatchOutcome("p1");
-            } else {
-              resetPositions(false);
+        if (ball.x + ball.r > W - 12) {
+          if (ball.y > goalTop && ball.y < goalBot) {
+            p1.score++;
+            showBanner(t("goal"));
+            resetPositions(false);
+            if (p1.score >= 3) {
+              const iWon = myRole === "p1";
+              handleMatchEnd(iWon);
+              resetPositions(true);
             }
           } else {
-            ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx) * 0.8;
+            ball.x = W - 12 - ball.r;
+            ball.vx *= -0.85;
           }
         }
-      }
 
-      for (let i = effects.length - 1; i >= 0; i--) {
-        const ef = effects[i];
-        ef.r += (ef.maxR - ef.r) * 0.24;
-        ef.alpha -= 0.06;
-        if (ef.alpha <= 0.02) effects.splice(i, 1);
-      }
-
-      if (socket && isConnected && onlineState === "playing") {
-        socket.emit("player_state", {
-          x: me.x, y: me.y, vx: me.vx, vy: me.vy,
-          hp: me.hp, score: me.score,
-          ball: mode === "football" && myRole === "p1" ? { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy } : null
-        });
-      }
-
-      updateHudLabels();
-    }
-
-    function drawBall(pl, colorHex, glyph) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(pl.x, pl.y, pl.r, 0, Math.PI * 2);
-      ctx.fillStyle = colorHex;
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "#ffffff";
-      ctx.stroke();
-
-      if (pl.shieldTimer > 0) {
-        ctx.beginPath();
-        ctx.arc(pl.x, pl.y, pl.r + 7, 0, Math.PI * 2);
-        ctx.strokeStyle = "#38bdf8";
-        ctx.lineWidth = 3;
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "800 13px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(glyph, pl.x, pl.y);
-      ctx.restore();
-    }
-
-    function renderGame() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.save();
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(W / 2, H / 2, 65, 0, Math.PI * 2);
-      ctx.stroke();
-
-      if (mode === "football") {
-        const gt = H * 0.32;
-        const gh = H * 0.36;
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(0, gt, 22, gh);
-        ctx.strokeRect(W - 22, gt, 22, gh);
-      }
-      ctx.restore();
-
-      const myColor = getMyColorHex();
-      const myGlyph = getMyGlyph();
-      if (myRole === "p1") {
-        drawBall(p1, myColor, myGlyph);
-        drawBall(p2, "#ef4444", "P2");
+        p1Label.textContent = `P1: ${p1.score}`;
+        p2Label.textContent = `P2: ${p2.score}`;
       } else {
-        drawBall(p1, "#38bdf8", "P1");
-        drawBall(p2, myColor, myGlyph);
+        p1Label.textContent = `P1 HP: ${p1.hp}`;
+        p2Label.textContent = `P2 HP: ${p2.hp}`;
+        if (p1.hp <= 0 || p2.hp <= 0) {
+          const p1Won = p2.hp <= 0;
+          const iWon = (myRole === "p1" && p1Won) || (myRole === "p2" && !p1Won);
+          handleMatchEnd(iWon);
+          resetPositions(true);
+        }
       }
 
-      if (teamFormat === "2v2") {
-        drawBall(ally1, "#60a5fa", "A1");
-        drawBall(ally2, "#f87171", "B2");
+      if (onlineState === "playing") {
+        syncTick++;
+        if (syncTick % 2 === 0) sendState(false, false);
       }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.fillStyle = mode === "football" ? "#064e3b" : "#1e1b4b";
+      ctx.fillRect(10, 10, W - 20, H - 20);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.28)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(12, 12, W - 24, H - 24);
+
+      ctx.beginPath();
+      ctx.moveTo(W / 2, 12);
+      ctx.lineTo(W / 2, H - 12);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 58, 0, Math.PI * 2);
+      ctx.stroke();
 
       if (mode === "football") {
-        ctx.save();
+        const goalTop = H * 0.32;
+        const goalH = H * 0.36;
+        ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
+        ctx.fillRect(4, goalTop, 12, goalH);
+        ctx.fillStyle = "rgba(248, 113, 113, 0.35)";
+        ctx.fillRect(W - 16, goalTop, 12, goalH);
+
         ctx.beginPath();
         ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
         ctx.fillStyle = "#f8fafc";
@@ -1697,36 +1463,49 @@
         ctx.lineWidth = 2;
         ctx.strokeStyle = "#0f172a";
         ctx.stroke();
-        ctx.restore();
       }
 
-      for (const ef of effects) {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, ef.alpha);
-        ctx.strokeStyle = ef.color;
-        ctx.lineWidth = 3;
+      const p1Color = myRole === "p1" ? getMyColorHex() : "#38bdf8";
+      const p2Color = myRole === "p2" ? getMyColorHex() : "#f87171";
+      const p1Glyph = myRole === "p1" ? getMyGlyph() : "P1";
+      const p2Glyph = myRole === "p2" ? getMyGlyph() : "P2";
+
+      [
+        { obj: p1, color: p1Color, label: p1Glyph },
+        { obj: p2, color: p2Color, label: p2Glyph }
+      ].forEach(({ obj, color, label }) => {
         ctx.beginPath();
-        ctx.arc(ef.x, ef.y, ef.r, 0, Math.PI * 2);
+        ctx.arc(obj.x, obj.y, obj.r, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = obj.shieldTimer > 0 ? "#38bdf8" : "#ffffff";
         ctx.stroke();
-        ctx.restore();
-      }
+
+        if (obj.shieldTimer > 0) {
+          ctx.beginPath();
+          ctx.arc(obj.x, obj.y, obj.r + 6, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.8)";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 13px system-ui";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, obj.x, obj.y);
+      });
     }
 
-    let lastTime = performance.now();
-    function loop(now) {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-      updateGame(dt);
-      renderGame();
+    function loop() {
+      update();
+      draw();
       requestAnimationFrame(loop);
     }
 
-    syncBallPickerUI();
     applyLanguage();
-    renderShop();
-    renderChat();
-    renderRanking([]);
-    requestAnimationFrame(loop);
+    loop();
   </script>
 </body>
 </html>
