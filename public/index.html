@@ -369,7 +369,6 @@
           <input id="playerName" type="text" maxlength="16" placeholder="Tu nombre" />
           <button id="btnFootball" class="mode-btn active" type="button">⚽ Fútbol</button>
           <button id="btnBattle" class="mode-btn" type="button">⚔️ Batalla</button>
-          <button id="btnPickBattleBall" type="button">🧛 Elegir bola</button>
         </div>
         <div class="group">
           <button id="btnFindMatch" class="primary" type="button">Buscar Rival Online</button>
@@ -636,7 +635,6 @@
     const connText = document.getElementById("connText");
     const btnFootball = document.getElementById("btnFootball");
     const btnBattle = document.getElementById("btnBattle");
-    const btnPickBattleBall = document.getElementById("btnPickBattleBall");
     const battlePicker = document.getElementById("battlePicker");
     const btnConfirmBattleBall = document.getElementById("btnConfirmBattleBall");
     const btnFindMatch = document.getElementById("btnFindMatch");
@@ -690,7 +688,6 @@
         syncBattlePickerUI();
       });
     });
-    btnPickBattleBall.addEventListener("click", () => battlePicker.classList.remove("hidden"));
     btnConfirmBattleBall.addEventListener("click", () => battlePicker.classList.add("hidden"));
 
     function clearCountdown() {
@@ -757,7 +754,15 @@
       cachedMessages.forEach((m) => {
         const row = document.createElement("div");
         row.className = "chat-msg";
-        row.innerHTML = `<span class="chat-author">${m.name}: </span><span>${m.text}</span><span class="chat-time">${m.time || ""}</span>`;
+        const author = document.createElement("span");
+        author.className = "chat-author";
+        author.textContent = `${m.name}: `;
+        const body = document.createElement("span");
+        body.textContent = m.text;
+        const time = document.createElement("span");
+        time.className = "chat-time";
+        time.textContent = m.time || "";
+        row.append(author, body, time);
         chatBox.appendChild(row);
       });
       chatBox.scrollTop = chatBox.scrollHeight;
@@ -771,7 +776,14 @@
         return;
       }
       cachedRanking.slice(0, 8).forEach((entry, idx) => {
-        rankingList.innerHTML += `<li><span>#${idx + 1} ${entry.name || t("playerDefault")}</span><span class="crowns">${entry.crowns || 0} 👑</span></li>`;
+        const li = document.createElement("li");
+        const left = document.createElement("span");
+        left.textContent = `#${idx + 1} ${entry.name || t("playerDefault")}`;
+        const right = document.createElement("span");
+        right.className = "crowns";
+        right.textContent = `${entry.crowns || 0} 👑`;
+        li.append(left, right);
+        rankingList.appendChild(li);
       });
     }
 
@@ -979,18 +991,25 @@
       if (dist < minDist) {
         const nx = dist > 0.001 ? dxb / dist : (pl.x < W / 2 ? 1 : -1);
         const ny = dist > 0.001 ? dyb / dist : 0;
-        ball.x = pl.x + nx * (minDist + 0.5);
-        ball.y = pl.y + ny * (minDist + 0.5);
+        ball.x = pl.x + nx * (minDist + 1);
+        ball.y = pl.y + ny * (minDist + 1);
         const rvx = ball.vx - pl.vx;
         const rvy = ball.vy - pl.vy;
         const relNormal = rvx * nx + rvy * ny;
         if (relNormal < 0) {
-          ball.vx -= nx * relNormal * 1.45;
-          ball.vy -= ny * relNormal * 1.45;
+          ball.vx -= nx * relNormal * 1.35;
+          ball.vy -= ny * relNormal * 1.35;
         }
-        ball.vx += pl.vx * 0.35;
-        ball.vy += pl.vy * 0.35;
+        ball.vx += pl.vx * 0.3;
+        ball.vy += pl.vy * 0.3;
       }
+    }
+
+    function clampBallToField() {
+      if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.75; }
+      if (ball.x > W - ball.r) { ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx) * 0.75; }
+      if (ball.y < ball.r) { ball.y = ball.r; ball.vy = Math.abs(ball.vy) * 0.75; }
+      if (ball.y > H - ball.r) { ball.y = H - ball.r; ball.vy = -Math.abs(ball.vy) * 0.75; }
     }
 
     function updateGame(dt) {
@@ -1019,16 +1038,12 @@
         if (pl.y + pl.r > H) { pl.y = H - pl.r; pl.vy *= -0.6; }
       });
 
-      const dxp = p2.x - p1.x, dyp = p2.y - p1.y, distP = Math.hypot(dxp, dyp), minP = p1.r + p2.r;
-      if (distP > 0.001 && distP < minP) {
-        const nx = dxp / distP, ny = dyp / distP, ov = (minP - distP) * 0.52;
-        p1.x -= nx * ov; p1.y -= ny * ov; p2.x += nx * ov; p2.y += ny * ov;
-        if (mode === "battle" && (onlineState === "practice" || myRole === "p1")) {
-          const b = BATTLE_BALLS[battleBallKey] || BATTLE_BALLS.classic;
-          if (p2.shieldTimer <= 0) p2.hp -= 6;
-          if (b.lifesteal && myRole === "p1") p1.hp = Math.min(100, p1.hp + b.lifesteal * 0.4);
-          if (p2.hp <= 0 || p1.hp <= 0) resetPositions(true);
-        }
+      const dxp0 = p2.x - p1.x, dyp0 = p2.y - p1.y, distP0 = Math.hypot(dxp0, dyp0), minP0 = p1.r + p2.r;
+      if (distP0 > 0.001 && distP0 < minP0 && mode === "battle" && (onlineState === "practice" || myRole === "p1")) {
+        const b = BATTLE_BALLS[battleBallKey] || BATTLE_BALLS.classic;
+        if (p2.shieldTimer <= 0) p2.hp -= 6;
+        if (b.lifesteal && myRole === "p1") p1.hp = Math.min(100, p1.hp + b.lifesteal * 0.4);
+        if (p2.hp <= 0 || p1.hp <= 0) resetPositions(true);
       }
 
       if (mode === "football") {
@@ -1037,14 +1052,25 @@
         if (Math.hypot(ball.vx, ball.vy) < 0.06) { ball.vx = 0; ball.vy = 0; }
         ball.x += ball.vx;
         ball.y += ball.vy;
-        resolveBallCollision(p1);
-        resolveBallCollision(p2);
+      }
 
-        if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy *= -0.75; }
-        if (ball.y + ball.r > H) { ball.y = H - ball.r; ball.vy *= -0.75; }
+      for (let pass = 0; pass < 3; pass++) {
+        const dxp = p2.x - p1.x, dyp = p2.y - p1.y, distP = Math.hypot(dxp, dyp), minP = p1.r + p2.r;
+        if (distP > 0.001 && distP < minP) {
+          const nx = dxp / distP, ny = dyp / distP, ov = (minP - distP) * 0.5 + 0.5;
+          p1.x -= nx * ov; p1.y -= ny * ov; p2.x += nx * ov; p2.y += ny * ov;
+        }
+        if (mode === "football") {
+          resolveBallCollision(p1);
+          resolveBallCollision(p2);
+          clampBallToField();
+        }
+      }
+
+      if (mode === "football") {
         const inGoal = ball.y > H * 0.32 && ball.y < H * 0.68;
-        if (ball.x - ball.r < 0) { if (inGoal) { p2.score += 1; showBanner(t("goal"), "P2", 1200); resetPositions(p2.score >= 5); } else { ball.x = ball.r; ball.vx *= -0.75; } }
-        if (ball.x + ball.r > W) { if (inGoal) { p1.score += 1; showBanner(t("goal"), "P1", 1200); resetPositions(p1.score >= 5); } else { ball.x = W - ball.r; ball.vx *= -0.75; } }
+        if (ball.x - ball.r <= 0.5) { if (inGoal) { p2.score += 1; showBanner(t("goal"), "P2", 1200); resetPositions(p2.score >= 5); } }
+        if (ball.x + ball.r >= W - 0.5) { if (inGoal) { p1.score += 1; showBanner(t("goal"), "P1", 1200); resetPositions(p1.score >= 5); } }
       }
 
       if (socket && isConnected && onlineState === "playing") {
