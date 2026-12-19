@@ -584,6 +584,7 @@
     let activeTab = "skins";
     let countdownLocked = false;
     let countdownTimer = null;
+    let goalPauseTimer = 0;
 
     function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key; }
     function itemName(id) { return (I18N[currentLang]?.items?.[id]) || I18N.es.items[id] || id; }
@@ -729,6 +730,15 @@
     const ball = { x: W / 2, y: H / 2, vx: 0, vy: 0, r: 15 };
     const keys = { up: false, down: false, left: false, right: false };
 
+    function clampBallSpeed(maxSpeed = 16) {
+      const sp = Math.hypot(ball.vx, ball.vy);
+      if (sp > maxSpeed) {
+        const s = maxSpeed / sp;
+        ball.vx *= s;
+        ball.vy *= s;
+      }
+    }
+
     function updateHud() {
       p1Label.textContent = `P1: ${p1.score}`;
       p2Label.textContent = `P2: ${p2.score}`;
@@ -795,6 +805,7 @@
     };
     btnBot.onclick = () => {
       clearCountdown();
+      goalPauseTimer = 0;
       onlineState = "practice";
       myRole = "p1";
       matchStatus.textContent = t("practiceStatus");
@@ -802,19 +813,20 @@
     };
 
     function triggerPrimaryAction() {
-      if (countdownLocked) return;
+      if (countdownLocked || goalPauseTimer > 0) return;
       const me = myRole === "p2" ? p2 : p1;
       if (me.dashCd > 0) return;
       me.dashCd = 0.55;
       const dx = ball.x - me.x, dy = ball.y - me.y, d = Math.hypot(dx, dy) || 1;
       if (d < me.r + ball.r + 34) {
-        ball.vx += (dx / d) * 12;
-        ball.vy += (dy / d) * 12;
+        ball.vx += (dx / d) * 11;
+        ball.vy += (dy / d) * 11;
+        clampBallSpeed(16);
       }
     }
 
     function triggerSuperPower() {
-      if (countdownLocked) return;
+      if (countdownLocked || goalPauseTimer > 0) return;
       const me = myRole === "p2" ? p2 : p1;
       if (me.superCharge < 100) return;
       me.superCharge = 0;
@@ -823,8 +835,9 @@
         me.shieldTimer = 4;
       } else {
         const dx = ball.x - me.x, dy = ball.y - me.y, d = Math.hypot(dx, dy) || 1;
-        ball.vx += (dx / d) * 17;
-        ball.vy += (dy / d) * 17;
+        ball.vx += (dx / d) * 15;
+        ball.vy += (dy / d) * 15;
+        clampBallSpeed(18);
       }
     }
 
@@ -884,29 +897,49 @@
       if (dist < minDist) {
         const nx = dist > 0.001 ? dxb / dist : (pl.x < W / 2 ? 1 : -1);
         const ny = dist > 0.001 ? dyb / dist : 0;
-        ball.x = pl.x + nx * (minDist + 1);
-        ball.y = pl.y + ny * (minDist + 1);
+        ball.x = pl.x + nx * (minDist + 1.2);
+        ball.y = pl.y + ny * (minDist + 1.2);
         const rvx = ball.vx - pl.vx;
         const rvy = ball.vy - pl.vy;
         const relNormal = rvx * nx + rvy * ny;
         if (relNormal < 0) {
-          ball.vx -= nx * relNormal * 1.35;
-          ball.vy -= ny * relNormal * 1.35;
+          ball.vx -= nx * relNormal * 1.25;
+          ball.vy -= ny * relNormal * 1.25;
         }
-        ball.vx += pl.vx * 0.3;
-        ball.vy += pl.vy * 0.3;
+        ball.vx += pl.vx * 0.25;
+        ball.vy += pl.vy * 0.25;
+        clampBallSpeed(16);
+      }
+    }
+
+    function antiSandwichBall() {
+      const d1 = Math.hypot(ball.x - p1.x, ball.y - p1.y);
+      const d2 = Math.hypot(ball.x - p2.x, ball.y - p2.y);
+      if (d1 < p1.r + ball.r + 2 && d2 < p2.r + ball.r + 2) {
+        const midY = (p1.y + p2.y) * 0.5;
+        const dirY = ball.y >= midY ? 1 : -1;
+        ball.x = (p1.x + p2.x) * 0.5;
+        ball.y = Math.max(ball.r + 4, Math.min(H - ball.r - 4, midY + dirY * (p1.r + ball.r + 14)));
+        ball.vx *= 0.25;
+        ball.vy = dirY * 6.5;
       }
     }
 
     function clampBallToField() {
-      if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.75; }
-      if (ball.x > W - ball.r) { ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx) * 0.75; }
-      if (ball.y < ball.r) { ball.y = ball.r; ball.vy = Math.abs(ball.vy) * 0.75; }
-      if (ball.y > H - ball.r) { ball.y = H - ball.r; ball.vy = -Math.abs(ball.vy) * 0.75; }
+      if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.72; }
+      if (ball.x > W - ball.r) { ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx) * 0.72; }
+      if (ball.y < ball.r) { ball.y = ball.r; ball.vy = Math.abs(ball.vy) * 0.72; }
+      if (ball.y > H - ball.r) { ball.y = H - ball.r; ball.vy = -Math.abs(ball.vy) * 0.72; }
     }
 
     function updateGame(dt) {
       if (countdownLocked) return;
+      if (goalPauseTimer > 0) {
+        goalPauseTimer = Math.max(0, goalPauseTimer - dt);
+        if (goalPauseTimer === 0) resetPositions(p1.score >= 5 || p2.score >= 5);
+        return;
+      }
+
       const me = myRole === "p2" ? p2 : p1;
       const accel = 0.85;
       if (keys.up) me.vy -= accel; if (keys.down) me.vy += accel;
@@ -914,7 +947,7 @@
 
       if (onlineState === "practice") {
         const dx = ball.x - p2.x, dy = ball.y - p2.y, d = Math.hypot(dx, dy) || 1;
-        p2.vx += (dx / d) * 0.55; p2.vy += (dy / d) * 0.55;
+        p2.vx += (dx / d) * 0.52; p2.vy += (dy / d) * 0.52;
       }
 
       [p1, p2].forEach((pl) => {
@@ -930,48 +963,96 @@
         if (pl.y + pl.r > H) { pl.y = H - pl.r; pl.vy *= -0.6; }
       });
 
-      const subSteps = 4;
+      const subSteps = 8;
       const stepVx = ball.vx / subSteps;
       const stepVy = ball.vy / subSteps;
-      ball.vx *= 0.965;
-      ball.vy *= 0.965;
-      if (Math.hypot(ball.vx, ball.vy) < 0.06) { ball.vx = 0; ball.vy = 0; }
 
       for (let s = 0; s < subSteps; s++) {
         ball.x += stepVx;
         ball.y += stepVy;
+
         const dxp = p2.x - p1.x, dyp = p2.y - p1.y, distP = Math.hypot(dxp, dyp), minP = p1.r + p2.r;
         if (distP > 0.001 && distP < minP) {
           const nx = dxp / distP, ny = dyp / distP, ov = (minP - distP) * 0.5 + 0.5;
           p1.x -= nx * ov; p1.y -= ny * ov; p2.x += nx * ov; p2.y += ny * ov;
           const rvx = p2.vx - p1.vx, rvy = p2.vy - p1.vy, velAlongNormal = rvx * nx + rvy * ny;
           if (velAlongNormal < 0) {
-            const impulse = -2.05 * velAlongNormal * 0.5;
+            const impulse = -1.9 * velAlongNormal * 0.5;
             p1.vx -= impulse * nx; p1.vy -= impulse * ny;
             p2.vx += impulse * nx; p2.vy += impulse * ny;
           }
         }
+
         resolveBallCollision(p1);
         resolveBallCollision(p2);
+        antiSandwichBall();
         clampBallToField();
       }
 
+      ball.vx *= 0.962;
+      ball.vy *= 0.962;
+      if (Math.hypot(ball.vx, ball.vy) < 0.06) { ball.vx = 0; ball.vy = 0; }
+
       const inGoal = ball.y > H * 0.32 && ball.y < H * 0.68;
-      if (ball.x - ball.r <= 0.5 && inGoal) {
+      if (ball.x - ball.r <= 1 && inGoal) {
         p2.score += 1;
-        showBanner(t("goal"), "P2", 1200);
-        resetPositions(p2.score >= 5);
-      }
-      if (ball.x + ball.r >= W - 0.5 && inGoal) {
+        goalPauseTimer = 1.1;
+        ball.vx = 0; ball.vy = 0;
+        showBanner(t("goal"), "P2", 1100);
+      } else if (ball.x + ball.r >= W - 1 && inGoal) {
         p1.score += 1;
-        showBanner(t("goal"), "P1", 1200);
-        resetPositions(p1.score >= 5);
+        goalPauseTimer = 1.1;
+        ball.vx = 0; ball.vy = 0;
+        showBanner(t("goal"), "P1", 1100);
       }
 
       if (socket && isConnected && onlineState === "playing") {
         socket.emit("player_state", { x: me.x, y: me.y, score: me.score, ball: myRole === "p1" ? ball : null });
       }
       updateHud();
+    }
+
+    function drawPitch() {
+      const stripes = 10;
+      const stripeW = W / stripes;
+      for (let i = 0; i < stripes; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "#16a34a" : "#15803d";
+        ctx.fillRect(i * stripeW, 0, stripeW + 1, H);
+      }
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(12, 12, W - 24, H - 24);
+
+      ctx.beginPath();
+      ctx.moveTo(W / 2, 12);
+      ctx.lineTo(W / 2, H - 12);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 68, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      const goalY = H * 0.32;
+      const goalH = H * 0.36;
+      ctx.fillStyle = "rgba(250, 204, 21, 0.22)";
+      ctx.fillRect(0, goalY, 26, goalH);
+      ctx.fillRect(W - 26, goalY, 26, goalH);
+
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(0, goalY, 26, goalH);
+      ctx.strokeRect(W - 26, goalY, 26, goalH);
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(12, H * 0.22, 95, H * 0.56);
+      ctx.strokeRect(W - 107, H * 0.22, 95, H * 0.56);
     }
 
     function drawBall(pl, hex, glyph) {
@@ -986,17 +1067,7 @@
     }
 
     function renderGame() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "#15803d";
-      ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = "rgba(248, 250, 252, 0.45)";
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
-      ctx.beginPath(); ctx.arc(W / 2, H / 2, 65, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = "rgba(250, 204, 21, 0.85)";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(0, H * 0.32, 22, H * 0.36);
-      ctx.strokeRect(W - 22, H * 0.32, 22, H * 0.36);
+      drawPitch();
 
       const colHex = SHOP_CATALOG.colors.find((c) => c.id === equipped.color)?.hex || "#38bdf8";
       const glyph = SHOP_CATALOG.skins.find((s) => s.id === equipped.skin)?.glyph || "P1";
@@ -1013,7 +1084,7 @@
       ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
       ctx.fillStyle = "#f8fafc";
       ctx.fill();
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.5;
       ctx.strokeStyle = "#0f172a";
       ctx.stroke();
     }
