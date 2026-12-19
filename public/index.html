@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Bola vs Bola: Fútbol &amp; Batalla</title>
+  <title>Bola vs Bola: Fútbol</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -151,7 +151,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: #0b1220;
+      background: #14532d;
       border-radius: 14px;
       overflow: hidden;
       border: 2px solid var(--border);
@@ -187,53 +187,6 @@
     .banner.countdown.go h2 {
       color: var(--green);
       font-size: clamp(2.4rem, 8vw, 4.4rem);
-    }
-    .battle-picker {
-      position: absolute;
-      inset: 0;
-      z-index: 12;
-      background: rgba(11, 18, 32, 0.94);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      gap: 14px;
-    }
-    .battle-picker.hidden { display: none; }
-    .battle-picker h3 { margin: 0; font-size: 1.25rem; }
-    .battle-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(145px, 1fr));
-      gap: 10px;
-      width: 100%;
-      max-width: 480px;
-    }
-    .ball-option {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--panel);
-      border: 2px solid var(--border);
-    }
-    .ball-option.selected {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
-    }
-    .ball-preview {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      color: #0f172a;
-      position: relative;
     }
     .touch-controls {
       margin-top: 12px;
@@ -346,7 +299,7 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand">⚽⚔️ <span id="siteTitle">Bola vs Bola: Fútbol &amp; Batalla</span></div>
+    <div class="brand">⚽ <span id="siteTitle">Bola vs Bola: Fútbol</span></div>
     <div class="top-right">
       <div class="status-pill">
         <span id="connDot" class="dot"></span>
@@ -368,7 +321,6 @@
         <div class="group">
           <input id="playerName" type="text" maxlength="16" placeholder="Tu nombre" />
           <button id="btnFootball" class="mode-btn active" type="button">⚽ Fútbol</button>
-          <button id="btnBattle" class="mode-btn" type="button">⚔️ Batalla</button>
         </div>
         <div class="group">
           <button id="btnFindMatch" class="primary" type="button">Buscar Rival Online</button>
@@ -386,33 +338,6 @@
       <div class="canvas-wrap">
         <canvas id="gameCanvas" width="800" height="500"></canvas>
 
-        <div id="battlePicker" class="battle-picker hidden">
-          <h3>⚔️ Elige tu bola para Batalla</h3>
-          <div class="battle-grid">
-            <button type="button" class="ball-option" data-battle-ball="vampire">
-              <span class="ball-preview" style="background:#991b1b;color:#fff;">🧛</span>
-              <strong>Chupar sangre</strong>
-              <small style="color:var(--muted)">Colmillos · Roba vida</small>
-            </button>
-            <button type="button" class="ball-option" data-battle-ball="classic">
-              <span class="ball-preview" style="background:#38bdf8;">P1</span>
-              <strong>Azul Clásica</strong>
-              <small style="color:var(--muted)">Equilibrada</small>
-            </button>
-            <button type="button" class="ball-option" data-battle-ball="gold">
-              <span class="ball-preview" style="background:#facc15;">♛</span>
-              <strong>Oro Real</strong>
-              <small style="color:var(--muted)">Golpe pesado</small>
-            </button>
-            <button type="button" class="ball-option" data-battle-ball="neon">
-              <span class="ball-preview" style="background:#f472b6;">★</span>
-              <strong>Neón Rosa</strong>
-              <small style="color:var(--muted)">Ágil</small>
-            </button>
-          </div>
-          <button id="btnConfirmBattleBall" class="primary" type="button">Listo</button>
-        </div>
-
         <div id="banner" class="banner hidden">
           <h2 id="bannerTitle"></h2>
           <p id="bannerSub"></p>
@@ -428,7 +353,7 @@
           <button type="button" data-key="down">▼</button>
           <button type="button" data-key="right">▶</button>
         </div>
-        <div id="controlsHint" class="hint">WASD / Flechas: mover · Espacio: patear/embestir · E: Superpoder</div>
+        <div id="controlsHint" class="hint">WASD / Flechas: mover · Espacio: patear · E: Superpoder</div>
         <div class="action-group">
           <button id="btnAction" class="action-btn" type="button">⚡ PATEAR</button>
           <button id="btnSuper" class="super-btn" type="button">🌟 SUPER</button>
@@ -476,13 +401,13 @@
   <script>
     const I18N = {
       es: {
-        siteTitle: "Bola vs Bola: Fútbol & Batalla", online: "En línea", offline: "Sin conexión",
-        namePlaceholder: "Tu nombre", football: "⚽ Fútbol", battle: "⚔️ Batalla",
+        siteTitle: "Bola vs Bola: Fútbol", online: "En línea", offline: "Sin conexión",
+        namePlaceholder: "Tu nombre", football: "⚽ Fútbol",
         findMatch: "Buscar Rival Online", searching: "Buscando rival...", botMode: "Práctica vs Bot",
         practiceStatus: "Modo Práctica", vsOpponent: "Contra", opponentLeft: "El rival salió de la partida",
         goal: "¡GOOOL!", win: "¡Victoria! +1 👑", practiceWin: "¡Victoria en práctica! (Coronas solo online)",
-        lose: "Derrota", actionKick: "⚡ PATEAR", actionDash: "💥 EMBESTIR", actionSuper: "🌟 SUPER",
-        controlsHint: "WASD / Flechas: mover · Espacio: patear/embestir · E: Superpoder",
+        lose: "Derrota", actionKick: "⚡ PATEAR", actionSuper: "🌟 SUPER",
+        controlsHint: "WASD / Flechas: mover · Espacio: patear · E: Superpoder",
         chatTitle: "💬 Chat Global", chatPlaceholder: "Escribe un mensaje...", chatSend: "Enviar",
         chatEmpty: "Sé el primero en saludar 👋", shopTitle: "🛒 Tienda",
         tabSkins: "Skins", tabColors: "Colores", tabPowers: "Poderes",
@@ -497,13 +422,13 @@
         }
       },
       en: {
-        siteTitle: "Ball vs Ball: Football & Battle", online: "Online", offline: "Offline",
-        namePlaceholder: "Your name", football: "⚽ Football", battle: "⚔️ Battle",
+        siteTitle: "Ball vs Ball: Football", online: "Online", offline: "Offline",
+        namePlaceholder: "Your name", football: "⚽ Football",
         findMatch: "Find Online Match", searching: "Searching opponent...", botMode: "Practice vs Bot",
         practiceStatus: "Practice Mode", vsOpponent: "Vs", opponentLeft: "Opponent left the match",
         goal: "GOAL!", win: "Victory! +1 👑", practiceWin: "Practice win! (Crowns online only)",
-        lose: "Defeat", actionKick: "⚡ KICK", actionDash: "💥 DASH", actionSuper: "🌟 SUPER",
-        controlsHint: "WASD / Arrows: move · Space: kick/dash · E: Superpower",
+        lose: "Defeat", actionKick: "⚡ KICK", actionSuper: "🌟 SUPER",
+        controlsHint: "WASD / Arrows: move · Space: kick · E: Superpower",
         chatTitle: "💬 Global Chat", chatPlaceholder: "Type a message...", chatSend: "Send",
         chatEmpty: "Be the first to say hi 👋", shopTitle: "🛒 Shop",
         tabSkins: "Skins", tabColors: "Colors", tabPowers: "Powers",
@@ -518,13 +443,13 @@
         }
       },
       pt: {
-        siteTitle: "Bola vs Bola: Futebol & Batalha", online: "Online", offline: "Sem conexão",
-        namePlaceholder: "Seu nome", football: "⚽ Futebol", battle: "⚔️ Batalha",
+        siteTitle: "Bola vs Bola: Futebol", online: "Online", offline: "Sem conexão",
+        namePlaceholder: "Seu nome", football: "⚽ Futebol",
         findMatch: "Buscar Rival Online", searching: "Procurando rival...", botMode: "Treino vs Bot",
         practiceStatus: "Modo Treino", vsOpponent: "Contra", opponentLeft: "O rival saiu da partida",
         goal: "GOOOL!", win: "Vitória! +1 👑", practiceWin: "Vitória no treino! (Coroas só online)",
-        lose: "Derrota", actionKick: "⚡ CHUTAR", actionDash: "💥 INVESTIR", actionSuper: "🌟 SUPER",
-        controlsHint: "WASD / Setas: mover · Espaço: chutar/investir · E: Superpoder",
+        lose: "Derrota", actionKick: "⚡ CHUTAR", actionSuper: "🌟 SUPER",
+        controlsHint: "WASD / Setas: mover · Espaço: chutar · E: Superpoder",
         chatTitle: "💬 Chat Global", chatPlaceholder: "Digite uma mensagem...", chatSend: "Enviar",
         chatEmpty: "Seja o primeiro a mandar oi 👋", shopTitle: "🛒 Loja",
         tabSkins: "Skins", tabColors: "Cores", tabPowers: "Poderes",
@@ -539,13 +464,13 @@
         }
       },
       nl: {
-        siteTitle: "Bal vs Bal: Voetbal & Strijd", online: "Online", offline: "Offline",
-        namePlaceholder: "Jouw naam", football: "⚽ Voetbal", battle: "⚔️ Strijd",
+        siteTitle: "Bal vs Bal: Voetbal", online: "Online", offline: "Offline",
+        namePlaceholder: "Jouw naam", football: "⚽ Voetbal",
         findMatch: "Zoek Online Tegenstander", searching: "Tegenstander zoeken...", botMode: "Oefenen vs Bot",
         practiceStatus: "Oefenmodus", vsOpponent: "Tegen", opponentLeft: "Tegenstander heeft verlaten",
         goal: "DOELPUNT!", win: "Overwinning! +1 👑", practiceWin: "Oefenwinst! (Kronen alleen online)",
-        lose: "Nederlaag", actionKick: "⚡ SCHOP", actionDash: "💥 BEUK", actionSuper: "🌟 SUPER",
-        controlsHint: "WASD / Pijltjes: bewegen · Spatie: schoppen/beuken · E: Superkracht",
+        lose: "Nederlaag", actionKick: "⚡ SCHOP", actionSuper: "🌟 SUPER",
+        controlsHint: "WASD / Pijltjes: bewegen · Spatie: schoppen · E: Superkracht",
         chatTitle: "💬 Wereldwijde Chat", chatPlaceholder: "Typ een bericht...", chatSend: "Stuur",
         chatEmpty: "Zeg als eerste hallo 👋", shopTitle: "🛒 Winkel",
         tabSkins: "Skins", tabColors: "Kleuren", tabPowers: "Krachten",
@@ -560,13 +485,13 @@
         }
       },
       fr: {
-        siteTitle: "Balle vs Balle : Football & Combat", online: "En ligne", offline: "Hors ligne",
-        namePlaceholder: "Ton pseudo", football: "⚽ Football", battle: "⚔️ Combat",
+        siteTitle: "Balle vs Balle : Football", online: "En ligne", offline: "Hors ligne",
+        namePlaceholder: "Ton pseudo", football: "⚽ Football",
         findMatch: "Trouver un Adversaire", searching: "Recherche d'adversaire...", botMode: "Entraînement Bot",
         practiceStatus: "Mode Entraînement", vsOpponent: "Contre", opponentLeft: "L'adversaire a quitté",
         goal: "BUT !", win: "Victoire ! +1 👑", practiceWin: "Victoire d'entraînement ! (Couronnes en ligne uniquement)",
-        lose: "Défaite", actionKick: "⚡ TIRER", actionDash: "💥 FONCER", actionSuper: "🌟 SUPER",
-        controlsHint: "WASD / Flèches : bouger · Espace : tirer/foncer · E : Super-pouvoir",
+        lose: "Défaite", actionKick: "⚡ TIRER", actionSuper: "🌟 SUPER",
+        controlsHint: "WASD / Flèches : bouger · Espace : tirer · E : Super-pouvoir",
         chatTitle: "💬 Chat Global", chatPlaceholder: "Écris un message...", chatSend: "Envoyer",
         chatEmpty: "Sois le premier à dire bonjour 👋", shopTitle: "🛒 Boutique",
         tabSkins: "Skins", tabColors: "Couleurs", tabPowers: "Pouvoirs",
@@ -580,13 +505,6 @@
           pow_turbo: "Turbo Éclair", pow_mega: "Méga Choc", pow_shield: "Bouclier Aura"
         }
       }
-    };
-
-    const BATTLE_BALLS = {
-      vampire: { hex: "#991b1b", glyph: "🧛", fangs: true, lifesteal: 8 },
-      classic: { hex: "#38bdf8", glyph: "P1", fangs: false, lifesteal: 0 },
-      gold: { hex: "#facc15", glyph: "♛", fangs: false, lifesteal: 0 },
-      neon: { hex: "#f472b6", glyph: "★", fangs: false, lifesteal: 0 }
     };
 
     const SHOP_CATALOG = {
@@ -620,12 +538,11 @@
       color: saved.equipped?.color || "col_blue",
       power: saved.equipped?.power || "pow_turbo"
     };
-    let battleBallKey = saved.battleBall || "vampire";
 
     function saveLocal() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         playerId, lang: currentLang, name: nameInput.value.trim(),
-        crowns: myCrowns, owned, equipped, battleBall: battleBallKey
+        crowns: myCrowns, owned, equipped
       }));
     }
 
@@ -634,9 +551,6 @@
     const connDot = document.getElementById("connDot");
     const connText = document.getElementById("connText");
     const btnFootball = document.getElementById("btnFootball");
-    const btnBattle = document.getElementById("btnBattle");
-    const battlePicker = document.getElementById("battlePicker");
-    const btnConfirmBattleBall = document.getElementById("btnConfirmBattleBall");
     const btnFindMatch = document.getElementById("btnFindMatch");
     const btnBot = document.getElementById("btnBot");
     const btnAction = document.getElementById("btnAction");
@@ -662,7 +576,6 @@
     langSelect.value = currentLang;
 
     let isConnected = false;
-    let mode = "football";
     let onlineState = "practice";
     let myRole = "p1";
     let opponentName = "Bot";
@@ -674,21 +587,6 @@
 
     function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key; }
     function itemName(id) { return (I18N[currentLang]?.items?.[id]) || I18N.es.items[id] || id; }
-
-    function syncBattlePickerUI() {
-      document.querySelectorAll(".ball-option[data-battle-ball]").forEach((el) => {
-        el.classList.toggle("selected", el.dataset.battleBall === battleBallKey);
-      });
-    }
-
-    document.querySelectorAll(".ball-option[data-battle-ball]").forEach((el) => {
-      el.addEventListener("click", () => {
-        battleBallKey = el.dataset.battleBall;
-        saveLocal();
-        syncBattlePickerUI();
-      });
-    });
-    btnConfirmBattleBall.addEventListener("click", () => battlePicker.classList.add("hidden"));
 
     function clearCountdown() {
       if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
@@ -826,17 +724,14 @@
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     const W = canvas.width, H = canvas.height;
-    const p1 = { x: 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, hp: 100, dashCd: 0, superCharge: 100, shieldTimer: 0 };
-    const p2 = { x: W - 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, hp: 100, dashCd: 0, superCharge: 100, shieldTimer: 0 };
+    const p1 = { x: 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, dashCd: 0, superCharge: 100, shieldTimer: 0 };
+    const p2 = { x: W - 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, dashCd: 0, superCharge: 100, shieldTimer: 0 };
     const ball = { x: W / 2, y: H / 2, vx: 0, vy: 0, r: 15 };
     const keys = { up: false, down: false, left: false, right: false };
 
     function updateHud() {
-      if (mode === "football") {
-        p1Label.textContent = `P1: ${p1.score}`; p2Label.textContent = `P2: ${p2.score}`;
-      } else {
-        p1Label.textContent = `P1 HP: ${Math.max(0, Math.round(p1.hp))}`; p2Label.textContent = `P2 HP: ${Math.max(0, Math.round(p2.hp))}`;
-      }
+      p1Label.textContent = `P1: ${p1.score}`;
+      p2Label.textContent = `P2: ${p2.score}`;
       const me = myRole === "p2" ? p2 : p1;
       const pct = Math.min(100, Math.floor(me.superCharge));
       superStatus.textContent = pct >= 100 ? t("superReady") : `${t("superCharging")} ${pct}%`;
@@ -846,22 +741,15 @@
       p1.x = 170; p1.y = H / 2; p1.vx = 0; p1.vy = 0; p1.dashCd = 0; p1.shieldTimer = 0;
       p2.x = W - 170; p2.y = H / 2; p2.vx = 0; p2.vy = 0; p2.dashCd = 0; p2.shieldTimer = 0;
       ball.x = W / 2; ball.y = H / 2; ball.vx = 0; ball.vy = 0;
-      if (resetMatch) { p1.score = 0; p2.score = 0; p1.hp = 100; p2.hp = 100; p1.superCharge = 100; p2.superCharge = 100; }
+      if (resetMatch) { p1.score = 0; p2.score = 0; p1.superCharge = 100; p2.superCharge = 100; }
       updateHud();
     }
 
-    function setMode(newMode) {
-      mode = newMode;
-      btnFootball.classList.toggle("active", mode === "football");
-      btnBattle.classList.toggle("active", mode === "battle");
-      btnAction.textContent = mode === "football" ? t("actionKick") : t("actionDash");
+    btnFootball.onclick = () => {
+      btnFootball.classList.add("active");
+      btnAction.textContent = t("actionKick");
       resetPositions(true);
-      if (mode === "battle") battlePicker.classList.remove("hidden");
-      else battlePicker.classList.add("hidden");
-    }
-
-    btnFootball.onclick = () => setMode("football");
-    btnBattle.onclick = () => setMode("battle");
+    };
 
     const socket = typeof io === "function" ? io() : null;
     if (socket) {
@@ -875,8 +763,6 @@
         myRole = data.role === "p2" ? "p2" : "p1";
         opponentName = data.opponentName || t("playerDefault");
         btnFindMatch.textContent = t("findMatch");
-        if (data.mode === "football" || data.mode === "battle") setMode(data.mode);
-        battlePicker.classList.add("hidden");
         resetPositions(true);
         matchStatus.textContent = `${t("vsOpponent")} ${opponentName}`;
         startCountdown(`${t("vsOpponent")} ${opponentName}`);
@@ -886,12 +772,18 @@
         const target = myRole === "p1" ? p2 : p1;
         if (typeof st.x === "number") target.x = st.x;
         if (typeof st.y === "number") target.y = st.y;
-        if (typeof st.hp === "number") target.hp = st.hp;
         if (typeof st.score === "number") target.score = st.score;
-        if (mode === "football" && myRole === "p1" && st.ball) { ball.x = st.ball.x; ball.y = st.ball.y; ball.vx = st.ball.vx; ball.vy = st.ball.vy; }
+        if (myRole === "p1" && st.ball) { ball.x = st.ball.x; ball.y = st.ball.y; ball.vx = st.ball.vx; ball.vy = st.ball.vy; }
         updateHud();
       });
-      socket.on("opponent_left", () => { clearCountdown(); onlineState = "practice"; myRole = "p1"; matchStatus.textContent = t("practiceStatus"); showBanner(t("opponentLeft"), "", 2000); resetPositions(true); });
+      socket.on("opponent_left", () => {
+        clearCountdown();
+        onlineState = "practice";
+        myRole = "p1";
+        matchStatus.textContent = t("practiceStatus");
+        showBanner(t("opponentLeft"), "", 2000);
+        resetPositions(true);
+      });
     }
 
     btnFindMatch.onclick = () => {
@@ -899,40 +791,41 @@
       onlineState = "searching";
       matchStatus.textContent = t("searching");
       btnFindMatch.textContent = t("searching");
-      socket.emit("find_match", { playerId, name: nameInput.value.trim() || t("playerDefault"), mode });
+      socket.emit("find_match", { playerId, name: nameInput.value.trim() || t("playerDefault"), mode: "football" });
     };
-    btnBot.onclick = () => { clearCountdown(); onlineState = "practice"; myRole = "p1"; matchStatus.textContent = t("practiceStatus"); resetPositions(true); };
+    btnBot.onclick = () => {
+      clearCountdown();
+      onlineState = "practice";
+      myRole = "p1";
+      matchStatus.textContent = t("practiceStatus");
+      resetPositions(true);
+    };
 
     function triggerPrimaryAction() {
       if (countdownLocked) return;
       const me = myRole === "p2" ? p2 : p1;
-      const opp = myRole === "p2" ? p1 : p2;
       if (me.dashCd > 0) return;
       me.dashCd = 0.55;
-      if (mode === "football") {
-        const dx = ball.x - me.x, dy = ball.y - me.y, d = Math.hypot(dx, dy) || 1;
-        if (d < me.r + ball.r + 34) { ball.vx += (dx / d) * 12; ball.vy += (dy / d) * 12; }
-      } else {
-        const dx = opp.x - me.x, dy = opp.y - me.y, d = Math.hypot(dx, dy) || 1;
-        me.vx += (dx / d) * 10; me.vy += (dy / d) * 10;
-        if (d < me.r + opp.r + 24 && opp.shieldTimer <= 0) {
-          opp.hp -= 12;
-          const b = BATTLE_BALLS[battleBallKey] || BATTLE_BALLS.classic;
-          if (b.lifesteal) me.hp = Math.min(100, me.hp + b.lifesteal);
-        }
+      const dx = ball.x - me.x, dy = ball.y - me.y, d = Math.hypot(dx, dy) || 1;
+      if (d < me.r + ball.r + 34) {
+        ball.vx += (dx / d) * 12;
+        ball.vy += (dy / d) * 12;
       }
     }
 
     function triggerSuperPower() {
       if (countdownLocked) return;
       const me = myRole === "p2" ? p2 : p1;
-      const opp = myRole === "p2" ? p1 : p2;
       if (me.superCharge < 100) return;
       me.superCharge = 0;
       showBanner(t("superUsed"), "", 1000);
-      if (equipped.power === "pow_shield") me.shieldTimer = 4;
-      else if (mode === "football") { const dx = ball.x - me.x, dy = ball.y - me.y, d = Math.hypot(dx, dy) || 1; ball.vx += (dx / d) * 17; ball.vy += (dy / d) * 17; }
-      else if (opp.shieldTimer <= 0) { opp.hp -= 25; }
+      if (equipped.power === "pow_shield") {
+        me.shieldTimer = 4;
+      } else {
+        const dx = ball.x - me.x, dy = ball.y - me.y, d = Math.hypot(dx, dy) || 1;
+        ball.vx += (dx / d) * 17;
+        ball.vy += (dy / d) * 17;
+      }
     }
 
     btnAction.onclick = triggerPrimaryAction;
@@ -1020,8 +913,7 @@
       if (keys.left) me.vx -= accel; if (keys.right) me.vx += accel;
 
       if (onlineState === "practice") {
-        const target = mode === "football" ? ball : p1;
-        const dx = target.x - p2.x, dy = target.y - p2.y, d = Math.hypot(dx, dy) || 1;
+        const dx = ball.x - p2.x, dy = ball.y - p2.y, d = Math.hypot(dx, dy) || 1;
         p2.vx += (dx / d) * 0.55; p2.vy += (dy / d) * 0.55;
       }
 
@@ -1038,97 +930,107 @@
         if (pl.y + pl.r > H) { pl.y = H - pl.r; pl.vy *= -0.6; }
       });
 
-      const dxp0 = p2.x - p1.x, dyp0 = p2.y - p1.y, distP0 = Math.hypot(dxp0, dyp0), minP0 = p1.r + p2.r;
-      if (distP0 > 0.001 && distP0 < minP0 && mode === "battle" && (onlineState === "practice" || myRole === "p1")) {
-        const b = BATTLE_BALLS[battleBallKey] || BATTLE_BALLS.classic;
-        if (p2.shieldTimer <= 0) p2.hp -= 6;
-        if (b.lifesteal && myRole === "p1") p1.hp = Math.min(100, p1.hp + b.lifesteal * 0.4);
-        if (p2.hp <= 0 || p1.hp <= 0) resetPositions(true);
-      }
+      const subSteps = 4;
+      const stepVx = ball.vx / subSteps;
+      const stepVy = ball.vy / subSteps;
+      ball.vx *= 0.965;
+      ball.vy *= 0.965;
+      if (Math.hypot(ball.vx, ball.vy) < 0.06) { ball.vx = 0; ball.vy = 0; }
 
-      if (mode === "football") {
-        ball.vx *= 0.965;
-        ball.vy *= 0.965;
-        if (Math.hypot(ball.vx, ball.vy) < 0.06) { ball.vx = 0; ball.vy = 0; }
-        ball.x += ball.vx;
-        ball.y += ball.vy;
-      }
-
-      for (let pass = 0; pass < 3; pass++) {
+      for (let s = 0; s < subSteps; s++) {
+        ball.x += stepVx;
+        ball.y += stepVy;
         const dxp = p2.x - p1.x, dyp = p2.y - p1.y, distP = Math.hypot(dxp, dyp), minP = p1.r + p2.r;
         if (distP > 0.001 && distP < minP) {
           const nx = dxp / distP, ny = dyp / distP, ov = (minP - distP) * 0.5 + 0.5;
           p1.x -= nx * ov; p1.y -= ny * ov; p2.x += nx * ov; p2.y += ny * ov;
+          const rvx = p2.vx - p1.vx, rvy = p2.vy - p1.vy, velAlongNormal = rvx * nx + rvy * ny;
+          if (velAlongNormal < 0) {
+            const impulse = -2.05 * velAlongNormal * 0.5;
+            p1.vx -= impulse * nx; p1.vy -= impulse * ny;
+            p2.vx += impulse * nx; p2.vy += impulse * ny;
+          }
         }
-        if (mode === "football") {
-          resolveBallCollision(p1);
-          resolveBallCollision(p2);
-          clampBallToField();
-        }
+        resolveBallCollision(p1);
+        resolveBallCollision(p2);
+        clampBallToField();
       }
 
-      if (mode === "football") {
-        const inGoal = ball.y > H * 0.32 && ball.y < H * 0.68;
-        if (ball.x - ball.r <= 0.5) { if (inGoal) { p2.score += 1; showBanner(t("goal"), "P2", 1200); resetPositions(p2.score >= 5); } }
-        if (ball.x + ball.r >= W - 0.5) { if (inGoal) { p1.score += 1; showBanner(t("goal"), "P1", 1200); resetPositions(p1.score >= 5); } }
+      const inGoal = ball.y > H * 0.32 && ball.y < H * 0.68;
+      if (ball.x - ball.r <= 0.5 && inGoal) {
+        p2.score += 1;
+        showBanner(t("goal"), "P2", 1200);
+        resetPositions(p2.score >= 5);
+      }
+      if (ball.x + ball.r >= W - 0.5 && inGoal) {
+        p1.score += 1;
+        showBanner(t("goal"), "P1", 1200);
+        resetPositions(p1.score >= 5);
       }
 
       if (socket && isConnected && onlineState === "playing") {
-        socket.emit("player_state", { x: me.x, y: me.y, hp: me.hp, score: me.score, ball: mode === "football" && myRole === "p1" ? ball : null });
+        socket.emit("player_state", { x: me.x, y: me.y, score: me.score, ball: myRole === "p1" ? ball : null });
       }
       updateHud();
     }
 
-    function drawBall(pl, hex, glyph, drawFangs = false) {
+    function drawBall(pl, hex, glyph) {
       ctx.save();
       ctx.beginPath(); ctx.arc(pl.x, pl.y, pl.r, 0, Math.PI * 2);
       ctx.fillStyle = hex; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#fff"; ctx.stroke();
-      if (drawFangs) {
-        ctx.fillStyle = "#f8fafc";
-        ctx.beginPath();
-        ctx.moveTo(pl.x - 10, pl.y + 4); ctx.lineTo(pl.x - 5, pl.y + 16); ctx.lineTo(pl.x - 1, pl.y + 4);
-        ctx.moveTo(pl.x + 1, pl.y + 4); ctx.lineTo(pl.x + 5, pl.y + 16); ctx.lineTo(pl.x + 10, pl.y + 4);
-        ctx.fill();
-      }
-      ctx.fillStyle = drawFangs ? "#fff" : "#0f172a";
+      ctx.fillStyle = "#0f172a";
       ctx.font = "800 13px system-ui, sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(glyph, pl.x, pl.y - (drawFangs ? 5 : 0));
+      ctx.fillText(glyph, pl.x, pl.y);
       ctx.restore();
     }
 
     function renderGame() {
       ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.25)"; ctx.lineWidth = 2;
+      ctx.fillStyle = "#15803d";
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(248, 250, 252, 0.45)";
+      ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
       ctx.beginPath(); ctx.arc(W / 2, H / 2, 65, 0, Math.PI * 2); ctx.stroke();
-      if (mode === "football") {
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.65)"; ctx.lineWidth = 3;
-        ctx.strokeRect(0, H * 0.32, 22, H * 0.36); ctx.strokeRect(W - 22, H * 0.32, 22, H * 0.36);
-      }
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.85)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(0, H * 0.32, 22, H * 0.36);
+      ctx.strokeRect(W - 22, H * 0.32, 22, H * 0.36);
 
       const colHex = SHOP_CATALOG.colors.find((c) => c.id === equipped.color)?.hex || "#38bdf8";
       const glyph = SHOP_CATALOG.skins.find((s) => s.id === equipped.skin)?.glyph || "P1";
-      const bBall = BATTLE_BALLS[battleBallKey] || BATTLE_BALLS.classic;
 
-      if (mode === "battle") {
-        if (myRole === "p1") { drawBall(p1, bBall.hex, bBall.glyph, bBall.fangs); drawBall(p2, "#ef4444", "P2", false); }
-        else { drawBall(p1, "#38bdf8", "P1", false); drawBall(p2, bBall.hex, bBall.glyph, bBall.fangs); }
+      if (myRole === "p1") {
+        drawBall(p1, colHex, glyph);
+        drawBall(p2, "#ef4444", "P2");
       } else {
-        if (myRole === "p1") { drawBall(p1, colHex, glyph, false); drawBall(p2, "#ef4444", "P2", false); }
-        else { drawBall(p1, "#38bdf8", "P1", false); drawBall(p2, colHex, glyph, false); }
-        ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-        ctx.fillStyle = "#f8fafc"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#0f172a"; ctx.stroke();
+        drawBall(p1, "#38bdf8", "P1");
+        drawBall(p2, colHex, glyph);
       }
+
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#0f172a";
+      ctx.stroke();
     }
 
     let last = performance.now();
     function loop(now) {
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      updateGame(dt); renderGame(); requestAnimationFrame(loop);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      updateGame(dt);
+      renderGame();
+      requestAnimationFrame(loop);
     }
 
-    syncBattlePickerUI(); renderShop(); renderChat(); renderRanking([]); requestAnimationFrame(loop);
+    renderShop();
+    renderChat();
+    renderRanking([]);
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
