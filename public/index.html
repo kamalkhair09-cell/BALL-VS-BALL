@@ -786,11 +786,18 @@
       });
       socket.on("opponent_state", (st = {}) => {
         if (onlineState !== "playing") return;
-        const target = myRole === "p1" ? p2 : p1;
-        if (typeof st.x === "number") target.x = st.x;
-        if (typeof st.y === "number") target.y = st.y;
-        if (typeof st.score === "number") target.score = st.score;
-        if (myRole === "p1" && st.ball) { ball.x = st.ball.x; ball.y = st.ball.y; ball.vx = st.ball.vx; ball.vy = st.ball.vy; }
+        const opp = myRole === "p1" ? p2 : p1;
+        if (typeof st.x === "number") opp.x = st.x;
+        if (typeof st.y === "number") opp.y = st.y;
+        if (typeof st.vx === "number") opp.vx = st.vx;
+        if (typeof st.vy === "number") opp.vy = st.vy;
+        if (typeof st.score === "number") opp.score = st.score;
+        if (myRole === "p2" && st.ball) {
+          ball.x = st.ball.x;
+          ball.y = st.ball.y;
+          ball.vx = st.ball.vx;
+          ball.vy = st.ball.vy;
+        }
         updateHud();
       });
       socket.on("opponent_left", () => {
@@ -910,7 +917,6 @@
       for (const pad of JUMP_PADS) {
         const dist = Math.hypot(ent.x - pad.x, ent.y - pad.y);
         if (dist < pad.r + ent.r) {
-          // Dirección aleatoria apuntando principalmente hacia el interior de la cancha
           const toCenterAngle = Math.atan2(H / 2 - pad.y, W / 2 - pad.x);
           const angle = toCenterAngle + (Math.random() * 2 - 1) * 1.15;
           const speed = isBall ? 13.5 : 11.5;
@@ -1074,7 +1080,15 @@
       }
 
       if (socket && isConnected && onlineState === "playing") {
-        socket.emit("player_state", { x: me.x, y: me.y, score: me.score, ball: myRole === "p1" ? ball : null });
+        socket.emit("player_state", {
+          role: myRole,
+          x: me.x,
+          y: me.y,
+          vx: me.vx,
+          vy: me.vy,
+          score: me.score,
+          ball: myRole === "p1" ? { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy } : null
+        });
       }
       updateHud();
     }
@@ -1108,14 +1122,12 @@
       const goalY = H * 0.32;
       const goalH = H * 0.36;
 
-      // Portería 1: Roja (izquierda)
       ctx.fillStyle = "rgba(239, 68, 68, 0.38)";
       ctx.fillRect(0, goalY, 26, goalH);
       ctx.strokeStyle = "#ef4444";
       ctx.lineWidth = 3.5;
       ctx.strokeRect(0, goalY, 26, goalH);
 
-      // Portería 2: Naranja (derecha)
       ctx.fillStyle = "rgba(249, 115, 22, 0.38)";
       ctx.fillRect(W - 26, goalY, 26, goalH);
       ctx.strokeStyle = "#f97316";
@@ -1127,7 +1139,6 @@
       ctx.strokeRect(12, H * 0.22, 95, H * 0.56);
       ctx.strokeRect(W - 107, H * 0.22, 95, H * 0.56);
 
-      // Jump pads en las 4 esquinas
       for (const pad of JUMP_PADS) {
         ctx.save();
         const extra = pad.pulse * 8;
