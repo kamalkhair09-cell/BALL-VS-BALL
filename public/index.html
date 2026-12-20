@@ -889,6 +889,15 @@
     langSelect.onchange = () => { currentLang = langSelect.value; saveLocal(); renderShop(); renderChat(); renderRanking(cachedRanking); };
     nameInput.oninput = saveLocal;
 
+    function clampPlayersToField() {
+      [p1, p2].forEach((pl) => {
+        if (pl.x - pl.r < 0) { pl.x = pl.r; if (pl.vx < 0) pl.vx *= -0.6; }
+        if (pl.x + pl.r > W) { pl.x = W - pl.r; if (pl.vx > 0) pl.vx *= -0.6; }
+        if (pl.y - pl.r < 0) { pl.y = pl.r; if (pl.vy < 0) pl.vy *= -0.6; }
+        if (pl.y + pl.r > H) { pl.y = H - pl.r; if (pl.vy > 0) pl.vy *= -0.6; }
+      });
+    }
+
     function resolveBallCollision(pl) {
       const dxb = ball.x - pl.x;
       const dyb = ball.y - pl.y;
@@ -897,8 +906,25 @@
       if (dist < minDist) {
         const nx = dist > 0.001 ? dxb / dist : (pl.x < W / 2 ? 1 : -1);
         const ny = dist > 0.001 ? dyb / dist : 0;
-        ball.x = pl.x + nx * (minDist + 1.2);
-        ball.y = pl.y + ny * (minDist + 1.2);
+
+        ball.x = pl.x + nx * (minDist + 1.5);
+        ball.y = pl.y + ny * (minDist + 1.5);
+
+        if (ball.x < ball.r) {
+          ball.x = ball.r;
+          pl.x = Math.max(pl.r, ball.x + minDist + 1);
+        } else if (ball.x > W - ball.r) {
+          ball.x = W - ball.r;
+          pl.x = Math.min(W - pl.r, ball.x - minDist - 1);
+        }
+        if (ball.y < ball.r) {
+          ball.y = ball.r;
+          pl.y = Math.max(pl.r, ball.y + minDist + 1);
+        } else if (ball.y > H - ball.r) {
+          ball.y = H - ball.r;
+          pl.y = Math.min(H - pl.r, ball.y - minDist - 1);
+        }
+
         const rvx = ball.vx - pl.vx;
         const rvy = ball.vy - pl.vy;
         const relNormal = rvx * nx + rvy * ny;
@@ -957,11 +983,8 @@
         pl.vx *= 0.89; pl.vy *= 0.89;
         if (Math.hypot(pl.vx, pl.vy) < 0.08) { pl.vx = 0; pl.vy = 0; }
         pl.x += pl.vx; pl.y += pl.vy;
-        if (pl.x - pl.r < 0) { pl.x = pl.r; pl.vx *= -0.6; }
-        if (pl.x + pl.r > W) { pl.x = W - pl.r; pl.vx *= -0.6; }
-        if (pl.y - pl.r < 0) { pl.y = pl.r; pl.vy *= -0.6; }
-        if (pl.y + pl.r > H) { pl.y = H - pl.r; pl.vy *= -0.6; }
       });
+      clampPlayersToField();
 
       const subSteps = 8;
       const stepVx = ball.vx / subSteps;
@@ -981,6 +1004,7 @@
             p1.vx -= impulse * nx; p1.vy -= impulse * ny;
             p2.vx += impulse * nx; p2.vy += impulse * ny;
           }
+          clampPlayersToField();
         }
 
         resolveBallCollision(p1);
@@ -988,6 +1012,11 @@
         antiSandwichBall();
         clampBallToField();
       }
+
+      resolveBallCollision(p1);
+      resolveBallCollision(p2);
+      clampPlayersToField();
+      clampBallToField();
 
       ball.vx *= 0.962;
       ball.vy *= 0.962;
