@@ -725,10 +725,17 @@
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     const W = canvas.width, H = canvas.height;
-    const p1 = { x: 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, dashCd: 0, superCharge: 100, shieldTimer: 0 };
-    const p2 = { x: W - 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, dashCd: 0, superCharge: 100, shieldTimer: 0 };
-    const ball = { x: W / 2, y: H / 2, vx: 0, vy: 0, r: 15 };
+    const p1 = { x: 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, dashCd: 0, padCd: 0, superCharge: 100, shieldTimer: 0 };
+    const p2 = { x: W - 170, y: H / 2, vx: 0, vy: 0, r: 24, score: 0, dashCd: 0, padCd: 0, superCharge: 100, shieldTimer: 0 };
+    const ball = { x: W / 2, y: H / 2, vx: 0, vy: 0, r: 15, padCd: 0 };
     const keys = { up: false, down: false, left: false, right: false };
+
+    const JUMP_PADS = [
+      { x: 54, y: 54, r: 28, pulse: 0 },
+      { x: W - 54, y: 54, r: 28, pulse: 0 },
+      { x: 54, y: H - 54, r: 28, pulse: 0 },
+      { x: W - 54, y: H - 54, r: 28, pulse: 0 }
+    ];
 
     function clampBallSpeed(maxSpeed = 16) {
       const sp = Math.hypot(ball.vx, ball.vy);
@@ -748,9 +755,9 @@
     }
 
     function resetPositions(resetMatch = false) {
-      p1.x = 170; p1.y = H / 2; p1.vx = 0; p1.vy = 0; p1.dashCd = 0; p1.shieldTimer = 0;
-      p2.x = W - 170; p2.y = H / 2; p2.vx = 0; p2.vy = 0; p2.dashCd = 0; p2.shieldTimer = 0;
-      ball.x = W / 2; ball.y = H / 2; ball.vx = 0; ball.vy = 0;
+      p1.x = 170; p1.y = H / 2; p1.vx = 0; p1.vy = 0; p1.dashCd = 0; p1.padCd = 0; p1.shieldTimer = 0;
+      p2.x = W - 170; p2.y = H / 2; p2.vx = 0; p2.vy = 0; p2.dashCd = 0; p2.padCd = 0; p2.shieldTimer = 0;
+      ball.x = W / 2; ball.y = H / 2; ball.vx = 0; ball.vy = 0; ball.padCd = 0;
       if (resetMatch) { p1.score = 0; p2.score = 0; p1.superCharge = 100; p2.superCharge = 100; }
       updateHud();
     }
@@ -898,6 +905,27 @@
       });
     }
 
+    function applyJumpPadsToEntity(ent, isBall = false) {
+      if (ent.padCd > 0) return;
+      for (const pad of JUMP_PADS) {
+        const dist = Math.hypot(ent.x - pad.x, ent.y - pad.y);
+        if (dist < pad.r + ent.r) {
+          // Dirección aleatoria apuntando principalmente hacia el interior de la cancha
+          const toCenterAngle = Math.atan2(H / 2 - pad.y, W / 2 - pad.x);
+          const angle = toCenterAngle + (Math.random() * 2 - 1) * 1.15;
+          const speed = isBall ? 13.5 : 11.5;
+          ent.vx = Math.cos(angle) * speed;
+          ent.vy = Math.sin(angle) * speed;
+          ent.x = pad.x + Math.cos(angle) * (pad.r + ent.r + 4);
+          ent.y = pad.y + Math.sin(angle) * (pad.r + ent.r + 4);
+          ent.padCd = 0.28;
+          pad.pulse = 1;
+          if (isBall) clampBallSpeed(17);
+          break;
+        }
+      }
+    }
+
     function resolveBallCollision(pl) {
       const dxb = ball.x - pl.x;
       const dyb = ball.y - pl.y;
@@ -959,6 +987,10 @@
     }
 
     function updateGame(dt) {
+      JUMP_PADS.forEach((pad) => {
+        if (pad.pulse > 0) pad.pulse = Math.max(0, pad.pulse - dt * 2.8);
+      });
+
       if (countdownLocked) return;
       if (goalPauseTimer > 0) {
         goalPauseTimer = Math.max(0, goalPauseTimer - dt);
@@ -976,8 +1008,10 @@
         p2.vx += (dx / d) * 0.52; p2.vy += (dy / d) * 0.52;
       }
 
+      if (ball.padCd > 0) ball.padCd = Math.max(0, ball.padCd - dt);
       [p1, p2].forEach((pl) => {
         if (pl.dashCd > 0) pl.dashCd = Math.max(0, pl.dashCd - dt);
+        if (pl.padCd > 0) pl.padCd = Math.max(0, pl.padCd - dt);
         if (pl.shieldTimer > 0) pl.shieldTimer = Math.max(0, pl.shieldTimer - dt);
         pl.superCharge = Math.min(100, pl.superCharge + dt * 15);
         pl.vx *= 0.89; pl.vy *= 0.89;
@@ -985,6 +1019,8 @@
         pl.x += pl.vx; pl.y += pl.vy;
       });
       clampPlayersToField();
+      applyJumpPadsToEntity(p1, false);
+      applyJumpPadsToEntity(p2, false);
 
       const subSteps = 8;
       const stepVx = ball.vx / subSteps;
@@ -1007,12 +1043,14 @@
           clampPlayersToField();
         }
 
+        applyJumpPadsToEntity(ball, true);
         resolveBallCollision(p1);
         resolveBallCollision(p2);
         antiSandwichBall();
         clampBallToField();
       }
 
+      applyJumpPadsToEntity(ball, true);
       resolveBallCollision(p1);
       resolveBallCollision(p2);
       clampPlayersToField();
@@ -1069,19 +1107,44 @@
 
       const goalY = H * 0.32;
       const goalH = H * 0.36;
-      ctx.fillStyle = "rgba(250, 204, 21, 0.22)";
-      ctx.fillRect(0, goalY, 26, goalH);
-      ctx.fillRect(W - 26, goalY, 26, goalH);
 
-      ctx.strokeStyle = "#facc15";
-      ctx.lineWidth = 3;
+      // Portería 1: Roja (izquierda)
+      ctx.fillStyle = "rgba(239, 68, 68, 0.38)";
+      ctx.fillRect(0, goalY, 26, goalH);
+      ctx.strokeStyle = "#ef4444";
+      ctx.lineWidth = 3.5;
       ctx.strokeRect(0, goalY, 26, goalH);
+
+      // Portería 2: Naranja (derecha)
+      ctx.fillStyle = "rgba(249, 115, 22, 0.38)";
+      ctx.fillRect(W - 26, goalY, 26, goalH);
+      ctx.strokeStyle = "#f97316";
+      ctx.lineWidth = 3.5;
       ctx.strokeRect(W - 26, goalY, 26, goalH);
 
       ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
       ctx.lineWidth = 2;
       ctx.strokeRect(12, H * 0.22, 95, H * 0.56);
       ctx.strokeRect(W - 107, H * 0.22, 95, H * 0.56);
+
+      // Jump pads en las 4 esquinas
+      for (const pad of JUMP_PADS) {
+        ctx.save();
+        const extra = pad.pulse * 8;
+        ctx.beginPath();
+        ctx.arc(pad.x, pad.y, pad.r + extra, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(56, 189, 248, ${0.22 + pad.pulse * 0.35})`;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = pad.pulse > 0.1 ? "#facc15" : "#38bdf8";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(pad.x, pad.y, pad.r * 0.45, 0, Math.PI * 2);
+        ctx.fillStyle = "#0ea5e9";
+        ctx.fill();
+        ctx.restore();
+      }
     }
 
     function drawBall(pl, hex, glyph) {
